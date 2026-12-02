@@ -40,7 +40,9 @@ window.TFBC = (() => {
     if (!me.synced) { if (me.joined) rpc("tfbc_join", { p_id: me.id, p_secret: me.secret, p_city: city, p_name: me.name, p_av: me.av, p_col: me.col }).then(() => { me.synced = true; save(); flush(); }).catch(() => {}); return; }
     if (!me.pending || !me.pending.length) return;
     flushing = true;
-    rpc("tfbc_round", { p_id: me.id, p_secret: me.secret, p_oks: me.pending[0] })
+    // re-join first, so a phone still counts after the host cleared the test players
+    rpc("tfbc_join", { p_id: me.id, p_secret: me.secret, p_city: city, p_name: me.name, p_av: me.av, p_col: me.col })
+      .then(() => rpc("tfbc_round", { p_id: me.id, p_secret: me.secret, p_oks: me.pending[0] }))
       .then(() => { me.pending.shift(); save(); flushing = false; flush(); })
       .catch(() => { flushing = false; });
   }
