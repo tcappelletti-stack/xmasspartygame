@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="game.css">
+<script src="./live.js"></script>
 <script src="./react.production.min.js"></script>
 <script src="./react-dom.production.min.js"></script>
 <script src="./support.js"></script>
@@ -18,6 +19,21 @@ html,body{margin:0;background:#121916;min-height:100%}
 .g-root.live .strip{width:calc(100% + 32px)}
 /* projector: scale the 1600×900 stage to the window */
 .g-root.live .projwrap{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:50% 50%}
+/* live-only bits */
+.wrapup{position:absolute;inset:0;z-index:60;display:flex;align-items:center;padding:24px 16px;background:rgba(18,25,22,.92)}
+.wrapup .card{width:100%}
+.proj .side .cityk{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#FFF6EA;background:#1F5A36;border-radius:999px;padding:4px 12px;margin:0 0 12px}
+/* host panel (projector laptop only): press H or click the bottom-right corner */
+#host{position:fixed;right:14px;bottom:14px;z-index:9999;font:14px/1.4 "Instrument Sans",system-ui,sans-serif;color:#F3EDE2}
+#host .dot{width:34px;height:34px;border-radius:50%;background:rgba(243,237,226,.06);border:0;cursor:pointer}
+#host .dot:hover{background:rgba(243,237,226,.18)}
+#host .pnl{display:none;width:280px;background:#141C18;border:1px solid #2B3A31;border-radius:16px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+#host.open .pnl{display:block}#host.open .dot{display:none}
+#host h3{margin:0 0 4px;font-size:15px}#host p{margin:0 0 10px;color:#A8A192;font-size:12.5px}
+#host input{width:100%;box-sizing:border-box;font:inherit;padding:9px 12px;border-radius:10px;border:1px solid #2B3A31;background:#0E1411;color:#F3EDE2;margin-bottom:10px}
+#host button.b{display:block;width:100%;margin-top:8px;min-height:38px;border:0;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;background:#25332B;color:#F3EDE2}
+#host button.red{background:#E63027;color:#FFF6EA}
+#host .msg{min-height:18px;margin-top:8px;font-size:12.5px;color:#F2AF04}
 </style>
 </head>
 <body>
@@ -26,7 +42,7 @@ html,body{margin:0;background:#121916;min-height:100%}
 <dc-import name="Game" controls="{{ false }}" live="{{ true }}" view="phone" start-screen="onb1" hint-size="390px,844px"></dc-import>
 </sc-if>
 <sc-if value="{{ isProj }}" hint-placeholder-val="{{ false }}">
-<dc-import name="Game" controls="{{ false }}" live="{{ true }}" view="projector" lights="{{ lights }}" reveal="{{ reveal }}" hint-size="1600px,900px"></dc-import>
+<dc-import name="Game" controls="{{ false }}" live="{{ true }}" view="projector" hint-size="1600px,900px"></dc-import>
 </sc-if>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
@@ -34,22 +50,58 @@ class Component extends DCLogic {
   componentDidMount() {
     const fit = () => document.documentElement.style.setProperty("--s", Math.min(innerWidth / 1600, innerHeight / 900));
     fit(); addEventListener("resize", fit);
-    addEventListener("hashchange", () => this.forceUpdate());
-    addEventListener("keydown", (e) => { if (e.key === "r" && location.hash === "#screen") this.setState({ reveal: !(this.state && this.state.reveal) }); });
-    /* preview: pretend players fill the garland until the live database is connected */
-    this._t = setInterval(() => {
-      if (location.hash !== "#screen") return;
-      const n = (this.state && this.state.lights) || 0;
-      this.setState({ lights: n >= 280 ? 0 : n + 1 });
-    }, 1200);
+    addEventListener("hashchange", () => location.reload());
   }
-  componentWillUnmount() { clearInterval(this._t); }
   renderVals() {
     const proj = location.hash === "#screen";
-    const s = this.state || {};
-    return { isPhone: !proj, isProj: proj, lights: s.lights || 0, reveal: !!s.reveal };
+    return { isPhone: !proj, isProj: proj };
   }
 }
+</script>
+<script>
+/* Host panel: only on the projector link. Reveal / hide the winners and clear test players for this city. */
+(function () {
+  if (location.hash !== "#screen") return;
+  const T = window.TFBC;
+  const el = document.createElement("div");
+  el.id = "host";
+  el.innerHTML = '<button class="dot" type="button" aria-label="Host controls"></button>' +
+    '<div class="pnl"><h3>Host · ' + T.cityName + '</h3><p>Reveal the top 3 on this screen and on every phone in ' + T.cityName + '.</p>' +
+    '<input type="password" inputmode="numeric" placeholder="Host PIN" aria-label="Host PIN">' +
+    '<button class="b red" data-a="reveal" type="button">Reveal the winners</button>' +
+    '<button class="b" data-a="hide" type="button">Hide again</button>' +
+    '<button class="b" data-a="full" type="button">Full screen</button>' +
+    '<button class="b" data-a="reset" type="button">Clear test players…</button>' +
+    '<button class="b" data-a="close" type="button">Close</button><div class="msg" role="status"></div></div>';
+  document.body.appendChild(el);
+  const pin = el.querySelector("input"), msg = el.querySelector(".msg");
+  try { pin.value = sessionStorage.getItem("tfbc-pin-" + T.city) || ""; } catch (e) {}
+  let armed = false;
+  const say = (t) => { msg.textContent = t; };
+  const remember = () => { try { sessionStorage.setItem("tfbc-pin-" + T.city, pin.value); } catch (e) {} };
+  el.querySelector(".dot").onclick = () => el.classList.add("open");
+  addEventListener("keydown", (e) => {
+    if (e.target === pin) return;
+    if (e.key === "h" || e.key === "H" || e.key === "r" || e.key === "R") el.classList.toggle("open");
+    if (e.key === "f" || e.key === "F") { try { document.documentElement.requestFullscreen(); } catch (x) {} }
+  });
+  el.querySelector(".pnl").onclick = (e) => {
+    const a = e.target.getAttribute && e.target.getAttribute("data-a"); if (!a) return;
+    if (a === "close") { el.classList.remove("open"); armed = false; say(""); return; }
+    if (a === "full") { try { document.documentElement.requestFullscreen(); } catch (x) {} return; }
+    if (!pin.value) { say("Type the host PIN first."); pin.focus(); return; }
+    if (a === "reveal" || a === "hide") {
+      say("…");
+      T.reveal(pin.value, a === "reveal").then(ok => { if (ok) { remember(); say(a === "reveal" ? "Revealed in " + T.cityName + "." : "Hidden again."); if (a === "reveal") setTimeout(() => el.classList.remove("open"), 800); } else say("Wrong PIN."); })
+        .catch(() => say("No connection. Check the Wi-Fi."));
+    }
+    if (a === "reset") {
+      if (!armed) { armed = true; say("This removes every " + T.cityName + " player and score. Click again to confirm."); return; }
+      armed = false; say("…");
+      T.reset(pin.value).then(ok => say(ok ? "All " + T.cityName + " players cleared." : "Wrong PIN.")).catch(() => say("No connection."));
+    }
+  };
+})();
 </script>
 </body>
 </html>
