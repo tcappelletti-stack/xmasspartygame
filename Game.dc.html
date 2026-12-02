@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Feed Before Christmas — master (Game)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="g-root {{rootMod}}">
+
+<sc-if value="{{ ctl }}" hint-placeholder-val="{{ true }}">
+<aside class="rail" aria-label="Prototype controls">
+  <div>
+    <h1>The Feed Before Christmas</h1>
+    <p class="sub">Master prototype (Game). Every board on Key screens imports this file with different props.</p>
+  </div>
+  <div class="grp">
+    <div class="gl">View</div>
+    <div class="seg"><sc-for list="{{ rViews }}" as="o" hint-placeholder-count="2"><button type="button" class="{{o.cls}}" onClick="{{o.click}}">{{o.label}}</button></sc-for></div>
+    <p class="note">Two separate surfaces. On the night the projector runs on its own URL (e.g. …/#screen) on the venue laptop; the phone game never links to it.</p>
+  </div>
+  <div class="grp {{phoneOnly}}">
+    <div class="gl">Screen <i>· phone</i></div>
+    <div class="nav">
+      <sc-for list="{{ rNav }}" as="n" hint-placeholder-count="12">
+        <sc-if value="{{ n.head }}" hint-placeholder-val="{{ false }}"><div class="nh">{{n.head}}</div></sc-if>
+        <button type="button" class="{{n.cls}}" disabled="{{n.dis}}" onClick="{{n.click}}"><span class="num">{{n.num}}</span>{{n.label}}<em>{{n.tag}}</em></button>
+      </sc-for>
+    </div>
+  </div>
+  <div class="grp {{phoneOnly}}">
+    <div class="gl">Answer state <i>· game cards</i></div>
+    <div class="seg"><sc-for list="{{ rAnswer }}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.cls}}" onClick="{{o.click}}">{{o.label}}</button></sc-for></div>
+  </div>
+  <div class="grp {{phoneOnly}}">
+    <div class="gl">Card in the round <i>· quiz, swipe, claim</i></div>
+    <div class="seg"><sc-for list="{{ rCard }}" as="o" hint-placeholder-count="5"><button type="button" class="{{o.cls}}" onClick="{{o.click}}">{{o.label}}</button></sc-for></div>
+  </div>
+  <div class="grp {{phoneOnly}}">
+    <div class="gl">Sacks timer <i>· Santa's Sacks</i></div>
+    <div class="seg"><sc-for list="{{ rTimer }}" as="o" hint-placeholder-count="2"><button type="button" class="{{o.cls}}" onClick="{{o.click}}">{{o.label}}</button></sc-for></div>
+  </div>
+  <div class="grp {{phoneOnly}}">
+    <div class="gl">Player</div>
+    <div class="seg"><sc-for list="{{ rPlayer }}" as="o" hint-placeholder-count="2"><button type="button" class="{{o.cls}}" onClick="{{o.click}}">{{o.label}}</button></sc-for></div>
+  </div>
+  <div class="grp {{projOnly}}">
+    <div class="gl">Lights milestone <i>· projector</i></div>
+    <div class="seg"><sc-for list="{{ rLights }}" as="o" hint-placeholder-count="4"><button type="button" class="{{o.cls}}" onClick="{{o.click}}">{{o.label}}</button></sc-for></div>
+    <p class="note">Bow lights up at 100 · snow starts at 250.</p>
+  </div>
+  <div class="grp {{projOnly}}">
+    <div class="gl">Winner reveal <i>· projector</i></div>
+    <div class="seg"><sc-for list="{{ rReveal }}" as="o" hint-placeholder-count="2"><button type="button" class="{{o.cls}}" onClick="{{o.click}}">{{o.label}}</button></sc-for></div>
+  </div>
+  <button type="button" class="rreset" onClick="{{reset}}">Reset prototype</button>
+  <p class="note" style="margin-top: -10px; text-align: center">Prototype only, not part of the game.</p>
+</aside>
+</sc-if>
+
+<div class="{{stageMod}}">
+
+<!-- ======================= PHONE ======================= -->
+<sc-if value="{{ isPhone }}" hint-placeholder-val="{{ true }}">
+<div class="phone {{phoneMod}}">
+<div class="fx" aria-hidden="true">
+  <sc-for list="{{ pSnow }}" as="f" hint-placeholder-count="0"><i class="pflake" style="left: {{f.x}}%; width: {{f.s}}px; height: {{f.s}}px; animation-duration: {{f.v}}s; animation-delay: {{f.d}}s"></i></sc-for>
+  <sc-for list="{{ pSparks }}" as="k" hint-placeholder-count="0"><svg class="spark" viewBox="0 0 24 24" style="left: {{k.x}}px; top: {{k.y}}px; width: {{k.s}}px; height: {{k.s}}px; animation-delay: {{k.d}}s"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0z" fill="#F2AF04"></path></svg></sc-for>
+</div>
+<div class="pscroll">
+  <sc-if value="{{ showStrip }}" hint-placeholder-val="{{ true }}"><div class="strip {{stripCls}}" aria-hidden="true"></div></sc-if>
+
+  <!-- Onboarding 1 · Welcome -->
+  <sc-if value="{{ s.onb1 }}" hint-placeholder-val="{{ true }}">
+  <section class="onb">
+    <div class="slide">
+      <div class="pic">
+        <div class="pic240">
+          <img src="71ae3e97569c831f160693874ab748a2.svg" alt="" style="position: absolute; inset: 0; width: 240px; height: 240px">
+          <sc-for list="{{ onbTok }}" as="t" hint-placeholder-count="12">
+            <div class="pop" style="position: absolute; left: {{t.x}}px; top: {{t.y}}px; width: 24px; height: 24px; animation-delay: {{t.d}}s">
+              <svg viewBox="0 0 48 48" class="tok" style="width: 24px; height: 24px" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="{{t.o.bg}}"></circle><path d="{{t.o.d}}" fill="{{t.o.fg}}" fill-rule="evenodd"></path></svg>
+            </div>
+          </sc-for>
+          <svg viewBox="0 0 240 240" style="position: absolute; inset: 0; width: 240px; height: 240px" aria-hidden="true"><g transform="translate(120 36)"><g class="pop" style="animation-delay: 1.9s"><path d="M0 0L-26-13V13z M0 0L26-13V13z" fill="#E63027"></path><circle r="6" fill="#B8261E"></circle></g></g></svg>
+        </div>
+      </div>
+      <h1 class="serif">The <span class="xm">Feed</span> Before Christmas</h1>
+      <p>Tonight we light up one big garland together, and find out what's new on our platform.</p>
+    </div>
+    <div class="onav">
+      <div class="odots"><i class="on"></i><i></i><i></i></div>
+      <button type="button" class="primary" onClick="{{goOnb2}}">Next</button>
+      <button type="button" class="link" style="color: #A8A192" onClick="{{goSetup}}">Play another round</button>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- Onboarding 2 · Four games -->
+  <sc-if value="{{ s.onb2 }}" hint-placeholder-val="{{ false }}">
+  <section class="onb">
+    <div class="slide">
+      <div class="games">
+        <sc-for list="{{ games }}" as="g" hint-placeholder-count="4">
+          <div class="gm" style="animation-delay: {{g.d}}s">
+            <div class="gmc" style="transform: rotate({{g.r}}deg)">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="{{g.o.bg}}"></circle><path d="{{g.o.d}}" fill="{{g.o.fg}}" fill-rule="evenodd"></path></svg>
+              {{g.label}}
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <h2 class="serif">Four tiny games</h2>
+      <p>Each round is one of them, picked at random: 5 cards, about a minute. Every answer hangs your ornament on the garland on the big screen.</p>
+    </div>
+    <div class="onav">
+      <div class="odots"><i></i><i class="on"></i><i></i></div>
+      <button type="button" class="primary" onClick="{{goOnb3}}">Next</button>
+      <button type="button" class="link" style="color: #A8A192" onClick="{{goSetup}}">Play another round</button>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- Onboarding 3 · The prize -->
+  <sc-if value="{{ s.onb3 }}" hint-placeholder-val="{{ false }}">
+  <section class="onb">
+    <div class="slide">
+      <div class="pic">
+        <svg viewBox="0 0 240 240" style="width: 260px; height: 260px; display: block" aria-hidden="true">
+          <circle class="pop" style="animation-delay: .1s" cx="44" cy="60" r="10" fill="#F2AF04"></circle>
+          <circle class="pop" style="animation-delay: .3s" cx="196" cy="70" r="7" fill="#00959F"></circle>
+          <path class="pop" style="animation-delay: .5s" d="M186 170l10 18h-20z" fill="#7043CB"></path>
+          <circle class="pop" style="animation-delay: .7s" cx="40" cy="176" r="6" fill="#F3EDE2"></circle>
+          <rect x="60" y="112" width="120" height="92" rx="8" fill="#E63027"></rect>
+          <rect x="112" y="112" width="16" height="92" fill="#F2AF04"></rect>
+          <g class="lid"><rect x="50" y="88" width="140" height="30" rx="8" fill="#C2362B"></rect><rect x="112" y="88" width="16" height="30" fill="#F2AF04"></rect><path d="M120 88c-18-30-44-20-30-4zM120 88c18-30 44-20 30-4z" fill="#F2AF04"></path></g>
+          <text x="120" y="172" text-anchor="middle" font-size="44" font-weight="800" fill="#F3EDE2" font-family="Instrument Sans">?</text>
+        </svg>
+      </div>
+      <h2 class="serif">A secret score, a very special prize</h2>
+      <p>Scores stay hidden all night. At the end, the best player is revealed on the big screen.</p>
+    </div>
+    <div class="onav">
+      <div class="odots"><i></i><i></i><i class="on"></i></div>
+      <button type="button" class="primary" onClick="{{goSetup}}">Make my ornament</button>
+      <button type="button" class="link" style="color: #A8A192" onClick="{{goSetup}}">Play another round</button>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- Onboarding 4 · Name & ornament -->
+  <sc-if value="{{ s.setup }}" hint-placeholder-val="{{ false }}">
+  <section>
+    <div class="card">
+      <div class="label">Pick your party name</div>
+      <div class="chips">
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="6"><button type="button" class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.click}}">{{c.label}}</button></sc-for>
+      </div>
+      <div style="display: flex; justify-content: flex-end"><button type="button" class="link" onClick="{{shuffle}}">Shuffle names</button></div>
+      <label style="display: block">
+        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Your own party name</span>
+        <input type="text" class="txt" maxlength="20" placeholder="…or type your own" autocomplete="off" value="{{own}}" onChange="{{onOwn}}">
+      </label>
+    </div>
+    <div class="card">
+      <div class="label">Make your ornament</div>
+      <div class="maker">
+        <svg viewBox="0 0 48 48" class="tok" style="width: 96px; height: 96px; box-shadow: 0 6px 16px rgba(0,0,0,.25)" role="img" aria-label="Your ornament"><circle cx="24" cy="24" r="24" fill="{{me.bg}}"></circle><path d="{{me.d}}" fill="{{me.fg}}" fill-rule="evenodd"></path></svg>
+        <div class="shapes">
+          <sc-for list="{{ shapes }}" as="b" hint-placeholder-count="8"><button type="button" class="{{b.cls}}" aria-label="Shape {{b.n}}" aria-pressed="{{b.on}}" onClick="{{b.click}}"><svg viewBox="0 0 48 48" class="tok" style="width: 100%; height: 100%" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="{{b.o.bg}}"></circle><path d="{{b.o.d}}" fill="{{b.o.fg}}" fill-rule="evenodd"></path></svg></button></sc-for>
+        </div>
+      </div>
+      <div class="cols">
+        <sc-for list="{{ colours }}" as="b" hint-placeholder-count="8"><button type="button" class="{{b.cls}}" style="background: {{b.c}}" aria-label="Colour {{b.n}}" aria-pressed="{{b.on}}" onClick="{{b.click}}"></button></sc-for>
+      </div>
+    </div>
+    <div style="margin-top: 18px"><button type="button" class="primary" onClick="{{goReady}}">Hang my ornament</button></div>
+  </section>
+  </sc-if>
+
+  <!-- Onboarding 5 · Ornament ready -->
+  <sc-if value="{{ s.ready }}" hint-placeholder-val="{{ false }}">
+  <section>
+    <div class="ready">
+      <div class="orn"><svg viewBox="0 0 48 48" class="tok tk" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="{{me.bg}}"></circle><path d="{{me.d}}" fill="{{me.fg}}" fill-rule="evenodd"></path></svg></div>
+      <h2 class="serif">Nice, {{name}}!</h2>
+      <p>Your ornament is ready to hang on the garland.</p>
+    </div>
+    <div style="margin-top: 22px"><button type="button" class="primary" onClick="{{startRound}}">Start my first round</button></div>
+  </section>
+  </sc-if>
+
+  <!-- Returning player -->
+  <sc-if value="{{ s.intro }}" hint-placeholder-val="{{ false }}">
+  <section>
+    <div class="hero">
+      <h1 class="serif">The <span class="xm">Feed</span> Before Christmas</h1>
+      <p>Play quick rounds, light up the office garland, and find out what's new on our platform.</p>
+    </div>
+    <div class="card">
+      <div class="label">How it works</div>
+      <p style="margin: 0 0 6px">Every answer hangs your ornament on the garland on the big screen. Each round is one tiny game, picked at random: 5 cards, about a minute. Come back for more rounds during the night.</p>
+      <p style="margin: 0; color: #5E6B62; font-size: 15px">Scores stay secret. The best player is revealed at the end, and wins a very special prize.</p>
+    </div>
+    <div style="margin-top: 18px"><button type="button" class="primary" onClick="{{startRound}}">Play a round</button></div>
+    <p class="small">Welcome back, {{name}}. Ready for another round?</p>
+  </section>
+  </sc-if>
+
+  <!-- Round · shared top bar -->
+  <sc-if value="{{ s.game }}" hint-placeholder-val="{{ false }}">
+  <section>
+    <div class="top">
+      <svg viewBox="0 0 48 48" class="tok" style="width: 40px; height: 40px" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="{{me.bg}}"></circle><path d="{{me.d}}" fill="{{me.fg}}" fill-rule="evenodd"></path></svg>
+      <b>{{name}}</b>
+      <div class="dots" aria-label="Card {{cardNum}} of 5"><sc-for list="{{ dots }}" as="d" hint-placeholder-count="5"><i class="{{d.cls}}"></i></sc-for></div>
+    </div>
+
+    <!-- Ho-ho-Quiz (cards 1 and 5) -->
+    <sc-if value="{{ s.quiz }}" hint-placeholder-val="{{ false }}">
+    <div class="card">
+      <span class="kind">{{qz.kind}}</span>
+      <p class="q">{{qz.q}}</p>
+      <div class="opts">
+        <sc-for list="{{ qz.opts }}" as="o" hint-placeholder-count="4"><button type="button" class="{{o.cls}}" aria-pressed="{{o.on}}" disabled="{{qz.done}}" onClick="{{o.click}}">{{o.label}}</button></sc-for>
+      </div>
+      <sc-if value="{{ qz.showCheck }}" hint-placeholder-val="{{ false }}"><button type="button" class="primary next" onClick="{{qz.check}}">Check</button></sc-if>
+      <sc-if value="{{ qz.done }}" hint-placeholder-val="{{ false }}">
+        <div class="cart {{qz.cartCls}}"><i class="cf l"></i><i class="cf r"></i><div class="cb"><b>{{qz.factTitle}}</b>{{qz.fact}}</div></div>
+        <button type="button" class="primary next" onClick="{{next}}">{{nextLabel}}</button>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <!-- Naughty or Nice (card 2) -->
+    <sc-if value="{{ s.swipe }}" hint-placeholder-val="{{ false }}">
+    <div class="card">
+      <span class="kind">Naughty or Nice</span>
+      <p class="hint">Swipe right if it's true, left if it's a myth.</p>
+      <div class="deck">
+        <div class="sc {{sw.cls}}" style="background: {{sw.bg}}; transform: translateX({{sw.dx}}px) rotate({{sw.rot}}deg); transition: {{sw.tr}}" onPointerDown="{{sw.down}}" onPointerMove="{{sw.move}}" onPointerUp="{{sw.up}}" onPointerCancel="{{sw.up}}">
+          <span class="tag tl" style="opacity: {{sw.tlO}}">MYTH</span>
+          <span class="tag tr" style="opacity: {{sw.trO}}">TRUE</span>
+          <span class="tx">{{sw.s}}</span>
+        </div>
+      </div>
+      <sc-if value="{{ sw.open }}" hint-placeholder-val="{{ true }}">
+        <div class="row2"><button type="button" class="myth" onClick="{{sw.myth}}">Myth</button><button type="button" class="true" onClick="{{sw.yes}}">True</button></div>
+      </sc-if>
+      <sc-if value="{{ sw.done }}" hint-placeholder-val="{{ false }}">
+        <div class="cart {{sw.cartCls}}"><i class="cf l"></i><i class="cf r"></i><div class="cb"><b>{{sw.factTitle}}</b>{{sw.f}}</div></div>
+        <button type="button" class="primary next" onClick="{{next}}">{{nextLabel}}</button>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <!-- Santa's Sacks (card 3): brand ornament into the community gift box -->
+    <sc-if value="{{ s.sacks }}" hint-placeholder-val="{{ false }}">
+    <div class="card">
+      <span class="kind">Santa's Sacks</span>
+      <sc-if value="{{ sk.playing }}" hint-placeholder-val="{{ true }}">
+        <p class="hint">Drop each ornament into its community box on <span class="plat2"><span class="appi" style="background: {{sk.ai.c}}"><img src="{{sk.ai.m}}" alt=""></span>{{sk.plat}}</span></p>
+        <div class="stage2">
+          <div class="hang {{sk.hangCls}}" style="transform: translate({{sk.dx}}px, {{sk.dy}}px)" onPointerDown="{{sk.down}}" onPointerMove="{{sk.move}}" onPointerUp="{{sk.up}}" onPointerCancel="{{sk.up}}">
+            <div class="wig">
+              <span class="cap"></span>
+              <img class="ball" src="{{sk.logo}}" alt="{{sk.item}} ornament" draggable="false">
+              <i class="shine"></i>
+            </div>
+          </div>
+          <span class="inm">{{sk.item}}</span>
+        </div>
+      </sc-if>
+      <sc-if value="{{ sk.done }}" hint-placeholder-val="{{ false }}">
+        <div class="res2">
+          <b class="serif">{{sk.score}}</b>
+          <p class="sub">{{sk.sub}}</p>
+        </div>
+      </sc-if>
+      <div class="boxes">
+        <sc-for list="{{ sk.sacks }}" as="k" hint-placeholder-count="5">
+          <button type="button" class="bx {{k.cls}}" data-k="{{k.id}}" disabled="{{k.dis}}" onClick="{{k.click}}" aria-label="Box: {{k.n}}">
+            <span class="bxb">
+              <svg viewBox="0 0 100 92" aria-hidden="true">
+                <rect x="13" y="36" width="74" height="54" rx="6" fill="{{k.c}}"></rect>
+                <rect x="13" y="36" width="74" height="7" fill="#000000" opacity=".22"></rect>
+                <g class="lid"><rect x="7" y="22" width="86" height="18" rx="5" fill="{{k.c}}"></rect><rect x="7" y="22" width="86" height="18" rx="5" fill="#FFFFFF" opacity=".12"></rect><rect x="44" y="22" width="12" height="18" fill="#F2AF04"></rect><path d="M50 22C44 7 29 7 32 17C34 22 44 23 50 22Z" fill="#F2AF04"></path><path d="M50 22C56 7 71 7 68 17C66 22 56 23 50 22Z" fill="#F2AF04"></path><circle cx="50" cy="21" r="4.5" fill="#C98F00"></circle></g>
+              </svg>
+              <span class="bxic"><sc-if value="{{ k.drawn }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{k.ic.s}}" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><path d="{{k.ic.f}}" fill="#FFFFFF"></path><path d="{{k.ic.l}}" fill="#A28CB5"></path></svg></sc-if><sc-if value="{{ k.tile }}" hint-placeholder-val="{{ true }}"><img src="{{k.tile}}" alt=""></sc-if></span>
+              <span class="bxin"><sc-for list="{{ k.drops }}" as="d" hint-placeholder-count="0"><img src="{{d.logo}}" alt="" class="{{d.cls}}"></sc-for></span>
+            </span>
+            <span class="bxl">{{k.n}}</span>
+          </button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ sk.playing }}" hint-placeholder-val="{{ true }}">
+        <div class="tbar tbot" aria-label="{{sk.left}} seconds left">
+          <div class="timer {{sk.timerCls}}"><i style="width: {{sk.tw}}%"></i></div>
+          <span class="tsec {{sk.timerCls}}">{{sk.left}}s</span>
+        </div>
+      </sc-if>
+      <sc-if value="{{ sk.done }}" hint-placeholder-val="{{ false }}">
+        <div class="cart {{sk.cartCls}}"><i class="cf l"></i><i class="cf r"></i><div class="cb"><b>{{sk.factTitle}}</b>Every brand lives in one of five communities, so you find it by topic, not by logo.</div></div>
+        <button type="button" class="primary next" onClick="{{next}}">{{nextLabel}}</button>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <!-- Claim Match (card 4) -->
+    <sc-if value="{{ s.claim }}" hint-placeholder-val="{{ false }}">
+    <div class="card">
+      <span class="kind">Claim Match</span>
+      <p class="hint">Which community says this about itself?</p>
+      <div class="quote"><span class="qm" aria-hidden="true">“</span><p>{{cl.s}}</p></div>
+      <div class="opts">
+        <sc-for list="{{ cl.opts }}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.cls}}" style="background: {{o.c}}" disabled="{{cl.done}}" onClick="{{o.click}}"><span class="cic"><sc-if value="{{ o.drawn }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{o.ic.s}}" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><path d="{{o.ic.f}}" fill="#FFFFFF"></path><path d="{{o.ic.l}}" fill="#A28CB5"></path></svg></sc-if><sc-if value="{{ o.tile }}" hint-placeholder-val="{{ true }}"><img src="{{o.tile}}" alt=""></sc-if></span><span class="cn">{{o.n}}</span></button></sc-for>
+      </div>
+      <sc-if value="{{ cl.done }}" hint-placeholder-val="{{ false }}">
+        <div class="cart {{cl.cartCls}}"><i class="cf l"></i><i class="cf r"></i><div class="cb"><b>{{cl.factTitle}}</b>That's the claim of {{cl.name}}, one of our five new communities.</div></div>
+        <button type="button" class="primary next" onClick="{{next}}">{{nextLabel}}</button>
+      </sc-if>
+    </div>
+    </sc-if>
+  </section>
+  </sc-if>
+
+  <!-- Round done -->
+  <sc-if value="{{ s.end }}" hint-placeholder-val="{{ false }}">
+  <section>
+    <div class="card end">
+      <div class="label">{{endGame}} · round done</div>
+      <h2 class="serif big">+{{endN}} lights</h2>
+      <p style="margin: 4px 0 0">{{endOk}} of {{endN}} answers right. Your ornaments are on the big screen now.</p>
+      <div class="tokens">
+        <sc-for list="{{ endLights }}" as="l" hint-placeholder-count="5"><svg viewBox="0 0 48 48" class="tok tk {{l.cls}}" style="animation-delay: {{l.d}}s" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="{{me.bg}}"></circle><path d="{{me.d}}" fill="{{me.fg}}" fill-rule="evenodd"></path></svg></sc-for>
+      </div>
+      <p style="margin: 0; color: #5E6B62; font-size: 15px">Your total score stays secret until the end of the night.</p>
+    </div>
+    <div style="margin-top: 18px"><button type="button" class="primary" onClick="{{playAgain}}">Play another round</button></div>
+    <p class="small">Next round: another game, picked at random.</p>
+  </section>
+  </sc-if>
+
+</div>
+<div class="grain"></div>
+</div>
+</sc-if>
+
+<!-- ======================= PROJECTOR ======================= -->
+<sc-if value="{{ isProj }}" hint-placeholder-val="{{ false }}">
+<div class="projwrap {{projMod}}">
+<div class="proj {{projMod}}" role="img" aria-label="Projector screen: the office garland">
+  <img class="wreath" src="0b83bedbf676c5ba6bd49c2ed4174a6e.svg" alt="">
+  <sc-for list="{{ pr.lights }}" as="l" hint-placeholder-count="20">
+    <div class="light" style="left: {{l.x}}px; top: {{l.y}}px; opacity: {{l.op}}; filter: {{l.glow}}; transform: rotate({{l.r}}deg)">
+      <svg viewBox="0 0 48 48" class="lt" style="animation-delay: {{l.d}}s" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="{{l.o.bg}}"></circle><path d="{{l.o.d}}" fill="{{l.o.fg}}" fill-rule="evenodd"></path></svg>
+    </div>
+  </sc-for>
+  <img class="wreath" src="3ace1f110b1ce24f563015d82819cbc1.svg" alt="" style="pointer-events: none">
+  <sc-for list="{{ pr.balls }}" as="b" hint-placeholder-count="6">
+    <div class="bball pop" style="left: {{b.x}}px; top: {{b.y}}px; animation-delay: {{b.d}}s"><div style="transform: rotate({{b.r}}deg)">
+      <div class="bwig" style="animation-delay: {{b.w}}s"><span class="cap"></span><img src="{{b.logo}}" alt="{{b.n}} ornament"><i class="shine"></i></div></div>
+    </div>
+  </sc-for>
+  <svg viewBox="0 0 1600 900" style="position: absolute; inset: 0; width: 1600px; height: 900px; pointer-events: none" aria-hidden="true">
+    <g transform="translate(972.5 88) scale(1.9)" style="filter: {{pr.bowFilter}}"><path d="M-6 6L-46 48H-24L-14 22z M6 6L46 48H24L14 22z" fill="#9E1F18"></path><path d="M0 0L-70-34V34z" fill="#E63027"></path><path d="M0 0L70-34V34z" fill="#E63027"></path><path d="M-48-23L-14-6V6L-48 23Z" fill="#C8261E"></path><path d="M48-23L14-6V6L48 23Z" fill="#C8261E"></path><rect x="-20" y="-20" width="40" height="40" rx="12" fill="#B8261E"></rect>
+      <g class="appic ent"><rect x="-16" y="-16" width="32" height="32" rx="8.5" fill="#014E63"></rect><image href="23b98be4f5f18b6e8c506549aade3107.svg" x="-11" y="-11" width="22" height="22"></image></g>
+      <g class="appic dev"><rect x="-16" y="-16" width="32" height="32" rx="8.5" fill="#34046E"></rect><image href="25454d4da2b58dbc77f62eba099a26f3.svg" x="-12" y="-12" width="24" height="24"></image></g>
+    </g>
+  </svg>
+  <div class="side">
+    <i class="pin" aria-hidden="true"></i>
+    <h1 class="serif t">The <span class="xm">Feed</span> Before Christmas</h1>
+    <p class="inv">Join the game and win!</p>
+    <p class="inv2">Scan the gift tag · 1-minute rounds · a very special prize</p>
+    <div class="faces">
+      <sc-for list="{{ pr.faces }}" as="f" hint-placeholder-count="6"><svg viewBox="0 0 48 48" class="tok" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="{{f.o.bg}}"></circle><path d="{{f.o.d}}" fill="{{f.o.fg}}" fill-rule="evenodd"></path></svg></sc-for>
+      <sc-if value="{{ pr.more }}" hint-placeholder-val="{{ false }}"><span class="more">{{pr.more}}</span></sc-if>
+    </div>
+    <div class="ticker">
+      <sc-if value="{{ pr.empty }}" hint-placeholder-val="{{ false }}"><div class="wait">Be the first light on the garland.</div></sc-if>
+      <sc-for list="{{ pr.join }}" as="j" hint-placeholder-count="1">
+        <div class="join"><span><b>{{j.name}}</b> just joined the garland</span></div>
+      </sc-for>
+    </div>
+    <div class="stats">
+      <div class="nums">
+        <div><span class="n">{{pr.total}}</span> <span class="l">lights</span></div>
+        <div><span class="n">{{pr.players}}</span> <span class="l">players</span></div>
+      </div>
+      <div class="mbar"><i style="width: {{pr.bar}}%"></i></div>
+      <div class="mtext">{{pr.mtext}}</div>
+    </div>
+  </div>
+  <div class="center">
+    <div class="k">{{fact.k}}</div>
+    <sc-for list="{{ factOne }}" as="f" hint-placeholder-count="1"><div class="f">{{f.t}}</div></sc-for>
+    <div class="fdots"><sc-for list="{{ factDots }}" as="d" hint-placeholder-count="8"><i class="{{d.cls}}"></i></sc-for></div>
+  </div>
+  <div class="tagqr">
+    <div class="string"></div>
+    <div class="tg">
+      <svg class="qr" viewBox="-2 -2 37 37" role="img" aria-label="QR code: scan to play"><rect x="-2" y="-2" width="37" height="37" fill="#F3EDE2"></rect><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM23 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM12 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM20 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM16 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM32 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM2 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM21 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM30 11h1v1h-1zM32 11h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM1 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM31 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM32 16h1v1h-1zM0 17h1v1h-1zM3 17h1v1h-1zM8 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM32 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM1 19h1v1h-1zM2 19h1v1h-1zM3 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM18 20h1v1h-1zM22 20h1v1h-1zM25 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM0 21h1v1h-1zM1 21h1v1h-1zM5 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM23 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM25 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h1v1h-1zM5 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM31 24h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM16 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM13 29h1v1h-1zM15 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM28 29h1v1h-1zM29 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM11 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM29 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM10 31h1v1h-1zM11 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM28 31h1v1h-1zM30 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM11 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM20 32h1v1h-1zM22 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM31 32h1v1h-1z" fill="#18231D"></path></svg>
+      <b>Scan to play</b>
+      <small>1-minute rounds</small>
+    </div>
+  </div>
+  <sc-for list="{{ pr.snow }}" as="f" hint-placeholder-count="0"><i class="flake" style="left: {{f.x}}%; width: {{f.s}}px; height: {{f.s}}px; animation-duration: {{f.v}}s; animation-delay: {{f.d}}s"></i></sc-for>
+  <sc-if value="{{ revealOn }}" hint-placeholder-val="{{ false }}">
+  <div class="reveal">
+    <div>
+      <h2 class="serif">And the best player is…</h2>
+      <div class="pod">
+        <sc-for list="{{ pr.pod }}" as="p" hint-placeholder-count="3">
+          <div class="{{p.cls}}" style="animation-delay: {{p.d}}s">
+            <div class="rk" style="color: {{p.c}}">{{p.rk}}</div>
+            <svg viewBox="0 0 48 48" class="tok tk" style="box-shadow: 0 0 0 .4em {{p.c}}" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="{{p.o.bg}}"></circle><path d="{{p.o.d}}" fill="{{p.o.fg}}" fill-rule="evenodd"></path></svg>
+            <div class="n">{{p.name}}</div>
+            <div class="s">{{p.score}} points</div>
+          </div>
+        </sc-for>
+      </div>
+      <div class="voucher">Prize: no loading the dishwasher for a whole year</div>
+    </div>
+  </div>
+  </sc-if>
+  <sc-for list="{{ prSparks }}" as="k" hint-placeholder-count="0"><svg class="spark" viewBox="0 0 24 24" style="left: {{k.x}}px; top: {{k.y}}px; width: {{k.s}}px; height: {{k.s}}px; animation-delay: {{k.d}}s" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0z" fill="#F2AF04"></path></svg></sc-for>
+  <div class="grain"></div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"view":{"editor":"enum","options":["phone","projector"],"default":"phone"},"startScreen":{"editor":"enum","options":["onb1","onb2","onb3","setup","ready","quiz","swipe","sacks","claim","end","intro"],"default":"onb1"},"card":{"editor":"enum","options":["1","2","3","4","5"],"default":"1"},"answer":{"editor":"enum","options":["none","right","wrong"],"default":"none"},"timer":{"editor":"enum","options":["full","low"],"default":"full"},"player":{"editor":"enum","options":["new","returning"],"default":"new"},"lights":{"editor":"enum","options":["0","64","128","260"],"default":"64"},"reveal":{"editor":"boolean","default":false},"controls":{"editor":"boolean","default":true},"$preview":{"width":1260,"height":924}}'>
+class Component extends DCLogic {
+  D() {
+    if (this._D) return this._D;
+    const STAR = "M24.0 9.0L26.7 17.5L34.6 13.4L30.5 21.3L39.0 24.0L30.5 26.7L34.6 34.6L26.7 30.5L24.0 39.0L21.3 30.5L13.4 34.6L17.5 26.7L9.0 24.0L17.5 21.3L13.4 13.4L21.3 17.5z";
+    const B = "";
+    this._D = {
+      // Brand + community colours (copied, no link): Java Magazin · BASTA! community · JAXenter · entwickler · devmio · entwickler summit · iJS · Agentic Web
+      COLS: ["#E63027","#0077C8","#28367A","#00959F","#7043CB","#C2307A","#F2AF04","#31005A"],
+      LIGHT: [6],
+      BRANDPOS: [[1104.5,162],[1304.5,96],[1418.1,255.9],[1499,435.8],[1426,622.3],[1338.3,797.9],[1133.9,739],[938.3,807],[742.7,739],[535,761.7],[514,563],[446,367.4],[558,209.5],[713.3,94],[908.9,162]],
+      LOGOS: [["JAX","91e0d18dfb247c7c991a5148418c3782"],["BASTA!","31a1818b33d5ec753b57454aacd5cd71"],["MLcon","b20d53d13dd4505aa24e2480d8385b01"],["DevOpsCon","256bf60f06bd47398b67657ba0bd23fb"],["webinale","f6355be0dc4af942a0b4420b8699d7ab"],["IT Security Summit","9ed4b5399fc7ce4caf5819f5427f7d45"],["iJS","c13458abf615273552100b4b010e929e"],["APIcon","39113c916dde33428a9691b74569dd58"],["Windows Developer","e970dacf7b646cf10c657a0f2d3eaea3"],["Java Magazin","2b3a4ac56ae02e22c48af9b3efb3d0ed"],["PHP Magazin","9c13d5e01d09f13d518028bcc377d568"],["IPC","94500983a761c478eaf1b8e4ca0dd77c"],["Platform Engineering Summit","334ece6be53bc1cf57d531fa6eff731d"],["DevOpsCon Magazin","57418bfc6687f634bc76f51d19fc2d07"],["MLcon Magazin","7c3a70fa9fe2c8e608b05606b4453310"]],
+      SHAPES: [
+        "M0 24h48a24 24 0 0 1-48 0z",
+        "M24 24V0a24 24 0 0 1 24 24zM9 33a6 6 0 1 0 12 0a6 6 0 1 0-12 0z",
+        "M24 8l14 28H10z",
+        "M24 9l15 15-15 15-15-15z",
+        "M19 12.5a5 5 0 1 0 10 0a5 5 0 1 0-10 0zM19 24a5 5 0 1 0 10 0a5 5 0 1 0-10 0zM19 35.5a5 5 0 1 0 10 0a5 5 0 1 0-10 0z",
+        "M10 24a14 14 0 1 0 28 0a14 14 0 1 0-28 0zM16 24a8 8 0 1 0 16 0a8 8 0 1 0-16 0z",
+        "M24 8c8 11 12 17 12 23a12 12 0 0 1-24 0c0-6 4-12 12-23z",
+        STAR
+      ],
+      NAMES: ["Null Pointer","Merge Conflict","Rubber Duck","404 Elf","Git Gnome","Semicolon Santa","Tab Hater","Dark Mode Dasher","Stack Snowflake","Jingle Bug","Cache Me Outside","Sudo Claus","Hotfix Holly","Lint Light","Async Angel","Sprint Reindeer"],
+      ONB: [[65.6,40,0,0],[118.9,40,1,3],[172.3,40,2,6],[200,65.6,3,1],[200,118.9,4,4],[200,172.3,5,7],[174.4,200,6,2],[121.1,200,7,5],[67.7,200,0,0],[40,174.4,1,3],[40,121.1,2,6],[40,67.7,3,1]],
+      SLOTS: [[972.5,184],[948.1,754],[1021.4,109],[899.2,829],[1070.3,184],[850.3,754],[1119.2,109],[801.4,829],[1168.1,184],[752.5,754],[1217,109],[703.6,829],[1265.9,184],[656.2,753.4],[1318.4,113.6],[588.4,815.1],[1335.3,198.3],[574.1,724.6],[1413.4,161.4],[484.7,744.9],[1386.4,243.5],[516.8,659],[1472.6,249.9],[429.1,632.7],[1408.6,308],[499,572.7],[1484,352.7],[424,523.8],[1409,401.6],[499,474.9],[1484,450.5],[424,426.1],[1409,499.4],[499,377.2],[1484,548.3],[424,328.3],[1408.6,593],[502.5,283.5],[1472.6,651.1],[449.6,208.6],[1386.4,657.5],[541.2,205.5],[1413.4,739.6],[532,114.3],[1335.3,702.7],[613.3,156.7],[1318.4,787.4],[650.2,72.8],[1265.9,717],[703.6,147],[1217,792],[752.5,72],[1168.1,717],[801.4,147],[1119.2,792],[850.3,72],[1070.3,717],[899.2,147],[1021.4,792],[948.1,72],[972.5,717],[996.9,147],[923.6,792],[1045.8,72],[874.7,717],[1094.7,147],[825.8,792],[1143.6,72],[776.9,717],[1192.5,147],[728,792],[1241.4,72],[679.1,717],[1288.8,147.6],[626.6,787.4],[1356.6,85.9],[609.7,702.7],[1370.9,176.4],[531.6,739.6],[1460.3,156.1],[558.6,657.5],[1428.2,242],[472.4,651.1],[1515.9,268.3],[536.4,593],[1446,328.3],[461,548.3],[1521,377.2],[536,499.4],[1446,426.1],[461,450.5],[1521,474.9],[536,401.6],[1446,523.8],[461,352.7],[1521,572.7],[536.4,308],[1442.5,617.5],[472.4,249.9],[1495.4,692.4],[558.6,243.5],[1403.8,695.5],[531.6,161.4],[1413,786.7],[609.7,198.3],[1331.7,744.3],[626.6,113.6],[1294.8,828.2],[679.1,184],[1241.4,754],[728,109],[1192.5,829],[776.9,184],[1143.6,754],[825.8,109],[1094.7,829],[874.7,184],[1045.8,754],[923.6,109],[996.9,829]],
+      FACTS: [
+        ["Tonight's riddle","How long would it take to watch our whole video archive?"],
+        ["The new home","One stream for everyone. Newest first."],
+        ["Tonight's riddle","How many experts have their own page?"],
+        ["Five new communities","JAXenter · BASTA! · AI Native · Platform Engineering & Security · Agentic Web"],
+        ["Tonight's riddle","Which magazine has the most words?"],
+        ["The new home","Your feed is the stream, plus what's yours on top."],
+        ["Tonight's riddle","Is there a dislike button in the new home?"],
+        ["Tonight's riddle","Which community does APIcon belong to?"]
+      ],
+      COM: { NLJUG: { n: "NLJUG", c: "#D04900" }, FUT: { n: "FutureTech", c: "#0077C8" }, JAX: { n: "JAXenter", c: "#28367A", t: "5ca3c0c313f7780a73bd1769fdcbc0c0.svg" }, BAS: { n: "BASTA!", c: "#0077C8", t: "d6c4609a0573cc9d7dab99845d363292.svg" }, AIN: { n: "AI Native", c: "#03045E", t: "c394f8bd0e3b86a6620a370885d0e10c.svg" }, PES: { n: "Platform Eng. & Security", c: "#002F39", t: "b908f82da885118cf0c79c0613ee0aba.svg" }, AWEB: { n: "Agentic Web", c: "#31005A", t: "b772e70e7d6aa42b3a2837b67b29b6fb.svg" } },
+      ICONS: {"JAX": {"s": "M7 12L17 6M7 12L17 18", "f": "M14.4 6a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM4.4 12a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM14.4 18a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0z", "l": ""}, "BAS": {"s": "", "f": "M8.6 7a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0zM13.6 12a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0zM8.6 17a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0zM3.6 12a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0z", "l": "M10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z"}, "AIN": {"s": "", "f": "M11 3.5C11.7 9 13 10.3 18.5 11C13 11.7 11.7 13 11 18.5C10.3 13 9 11.7 3.5 11C9 10.3 10.3 9 11 3.5zM16.5 18.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z", "l": ""}, "PES": {"s": "M12 3L19.8 7.5V16.5L12 21L4.2 16.5V7.5Z", "f": "M12 8L15.5 10V14L12 16L8.5 14V10Z", "l": ""}, "AWEB": {"s": "", "f": "M5.5 4h4a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a1.5 1.5 0 0 1-1.5-1.5v-4a1.5 1.5 0 0 1 1.5-1.5zM14.5 13h4a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a1.5 1.5 0 0 1-1.5-1.5v-4a1.5 1.5 0 0 1 1.5-1.5zM13.0 7.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0 -7.0 0z", "l": "M5.5 13h4a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a1.5 1.5 0 0 1-1.5-1.5v-4a1.5 1.5 0 0 1 1.5-1.5z"}, "FUT": {"s": "M4 12a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z", "f": "M8.5 12a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0 -7.0 0z", "l": ""}, "NLJUG": {"s": "M16 11h1.5a2.5 2.5 0 0 1 0 5H16M9 3.5c-1 1.2 1 2.3 0 3.5M13 3.5c-1 1.2 1 2.3 0 3.5", "f": "M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z", "l": ""}},
+      PLATS: [
+        { plat: "entwickler.de", c: "#014E63", ai: { c: "#014E63", m: "23b98be4f5f18b6e8c506549aade3107.svg" }, com: ["JAX","BAS","AIN","PES","AWEB"],
+          items: [["JAX · W-JAX","JAX","91e0d18dfb247c7c991a5148418c3782.svg"],["BASTA!","BAS","31a1818b33d5ec753b57454aacd5cd71.svg"],["webinale","AWEB","f6355be0dc4af942a0b4420b8699d7ab.svg"],["Platform Engineering Summit","PES","334ece6be53bc1cf57d531fa6eff731d.svg"],["Java Magazin","JAX","2b3a4ac56ae02e22c48af9b3efb3d0ed.svg"]] },
+        { plat: "devm.io", c: "#34046E", ai: { c: "#34046E", m: "25454d4da2b58dbc77f62eba099a26f3.svg" }, com: ["JAX","FUT","AIN","PES","AWEB"],
+          items: [["MLcon Magazine","AIN","7c3a70fa9fe2c8e608b05606b4453310.svg"],["DevOpsCon","PES","256bf60f06bd47398b67657ba0bd23fb.svg"],["iJS","AWEB","c13458abf615273552100b4b010e929e.svg"],["IT Security Summit","PES","9ed4b5399fc7ce4caf5819f5427f7d45.svg"],["webinale","AWEB","f6355be0dc4af942a0b4420b8699d7ab.svg"]] },
+        { plat: "devmio.nl", c: "#34046E", ai: { c: "#34046E", m: "25454d4da2b58dbc77f62eba099a26f3.svg" }, com: ["NLJUG","FUT","AIN","PES","AWEB"],
+          items: [["APIcon","AIN","39113c916dde33428a9691b74569dd58.svg"],["DevOpsCon Magazine","PES","57418bfc6687f634bc76f51d19fc2d07.svg"],["PHP Magazine","AWEB","9c13d5e01d09f13d518028bcc377d568.svg"],["MLcon","AIN","b20d53d13dd4505aa24e2480d8385b01.svg"],["IT Security Summit","PES","9ed4b5399fc7ce4caf5819f5427f7d45.svg"]] }
+      ],
+      QZ: [
+        { q: "If you watched our whole video archive non-stop, day and night, how long would it take?", o: ["6 weeks","4 months","11 months","3 years"], a: [2], wrong: [1], multi: false, f: "About 8,000 hours of video." },
+        { q: "How many magazine articles are in the new home?", o: ["3,800","10,900","6,200","27,000"], a: [1], wrong: [3], multi: false, f: "About 10,900 articles." },
+        { q: "How many experts have their own page in the new home?", o: ["650","1,800","12,000","4,400"], a: [3], wrong: [1], multi: false, f: "About 4,400 expert pages." },
+        { q: "When does the new home go live?", o: ["24 Dec 2026","1 Jan 2027","1 Apr 2027","When the sprint ends"], a: [1], wrong: [3], multi: false, f: "New year, new home." },
+        { q: "Which of these are true about the new home? Pick all that apply.", o: ["Everyone sees the same stream","The newest content comes first","An algorithm ranks it differently for each person","You're asked about yourself only after your first real read"], a: [0,1,3], wrong: [0,2], multi: true, f: "One stream for everyone, newest first. Personal extras come on top, as bubbles." }
+      ],
+      SW5: [
+        { s: "There's a dislike button.", a: false, f: "Myth. You dismiss, you don't dislike." },
+        { s: "On devm.io, the .NET community is called FutureTech.", a: true, f: "True. One word: FutureTech.", brand: "#34046E" },
+        { s: "You have to log in before you can see any content.", a: false, f: "Myth. Visitors see the stream too." },
+        { s: "Upvotes are public, favourites are just for you.", a: true, f: "True. Upvotes show a count; the heart stays personal." },
+        { s: "In the new home, every person sees a differently ranked stream.", a: false, f: "Myth. The stream is the same for everyone." }
+      ],
+      CL5: [
+        { k: "PES", s: "DevOps, Security und Plattformen für Menschen und Agents", o: ["AWEB","PES","JAX"], wrong: "AWEB" },
+        { k: "JAX", s: "Enterprise AI, modernes Software Engineering und Architektur", o: ["JAX","BAS","PES"], wrong: "BAS" },
+        { k: "AIN", s: "AI Engineering, Machine Learning und agentische Systeme", o: ["AWEB","AIN","PES"], wrong: "AWEB" },
+        { k: "BAS", s: "AI-driven Software Engineering mit .NET und Azure", o: ["JAX","AIN","BAS"], wrong: "JAX" },
+        { k: "AWEB", s: "Web Development, AI-native Applications und Agentic User Interfaces", o: ["AIN","AWEB","BAS"], wrong: "AIN" }
+      ],
+      GAMES: ["quiz","swipe","sacks","claim"],
+      GNAME: { quiz: "Ho-ho-Quiz", swipe: "Naughty or Nice", sacks: "Santa's Sacks", claim: "Claim Match" }
+    };
+    return this._D;
+  }
+  orn(s, c) {
+    const D = this.D(); s = (s | 0) % 8; c = ((c == null ? s : c) | 0) % 8;
+    return { bg: D.COLS[c], fg: D.LIGHT.indexOf(c) >= 0 ? "#18231D" : "#F3EDE2", d: D.SHAPES[s] };
+  }
+  st(k, dflt) { const s = this.state || {}; return s[k] !== undefined ? s[k] : dflt; }
+  rng(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
+  componentDidMount() {
+    this._t = setInterval(() => {
+      if (!(this.props.controls ?? true) && !this.props.live) return;
+      const c = this._cur || {};
+      this._tick = (this._tick || 0) + 1;
+      if (c.view === "projector") {
+        if (this._tick % 9 === 0) this.setState({ fi: this.st("fi", 0) + 1 });
+        if (this._tick % 5 === 0) this.setState({ ji: this.st("ji", 0) + 1 });
+        return;
+      }
+      if (c.screen === "sacks" && c.sk && !c.sk.done && !this._flash) {
+        const left = Math.max(0, c.sk.left - 1);
+        this.setPick("sacks", Object.assign({}, c.sk, { left, done: left <= 0, timeout: left <= 0 }));
+      }
+    }, 1000);
+  }
+  componentWillUnmount() { clearInterval(this._t); clearTimeout(this._ft); }
+
+  picks() { return this.st("picks", {}); }
+  setPick(id, v) { const p = Object.assign({}, this.picks()); p[id] = v; this.setState({ picks: p }); }
+
+  // ---------- card states (user interaction wins over the answer / timer presets) ----------
+  quizState(i, answer) {
+    const Q = this.D().QZ[i], p = this.picks()["quiz-" + i];
+    if (p) return p;
+    if (answer === "right") return { sel: Q.a.slice(), done: true };
+    if (answer === "wrong") return { sel: Q.wrong.slice(), done: true };
+    return { sel: [], done: false };
+  }
+  quizOk(i, cs) { const a = this.D().QZ[i].a; return cs.sel.length === a.length && cs.sel.every(x => a.indexOf(x) >= 0); }
+  swipeState(i, answer) {
+    const p = this.picks()["swipe-" + i], a = this.D().SW5[i].a;
+    if (p) return p;
+    if (answer === "right") return { yes: a, done: true };
+    if (answer === "wrong") return { yes: !a, done: true };
+    return { yes: null, done: false };
+  }
+  claimState(i, answer) {
+    const p = this.picks()["claim-" + i], C = this.D().CL5[i];
+    if (p) return p;
+    if (answer === "right") return { k: C.k, done: true };
+    if (answer === "wrong") return { k: C.wrong, done: true };
+    return { k: null, done: false };
+  }
+  sacksState(answer, timer, items) {
+    const p = this.picks().sacks;
+    if (p) return p;
+    const others = (id) => ["JAX","BAS","FUT","NLJUG","AIN","PES","AWEB"].filter(x => x !== id);
+    const good = (n) => items.slice(0, n).map((it, i) => ({ i, to: it[1], ok: true }));
+    if (answer === "right") return { k: 5, drops: good(5), left: 9, done: true, timeout: false };
+    if (answer === "wrong") return { k: 3, drops: [{ i: 0, to: items[0][1], ok: true }, { i: 1, to: "AIN" === items[1][1] ? "AWEB" : "AIN", ok: false }, { i: 2, to: items[2][1], ok: true }], left: 0, done: true, timeout: true };
+    if (timer === "low") return { k: 2, drops: good(2), left: 5, done: false, timeout: false };
+    return { k: 0, drops: [], left: 30, done: false, timeout: false };
+  }
+
+  projector(L) {
+    const D = this.D();
+    const r = this.rng(5);
+    const mk = (L) => {
+      const n = L ? Math.min(16, Math.ceil(L / 16) + 4) : 0;
+      const bots = Array.from({ length: n }, (_, i) => ({ name: D.NAMES[(i * 5 + 9) % 16], av: i % 8, col: (i * 3) % 8, correct: 0, answered: 0 }));
+      const seq = [];
+      for (let k = 0; k < L; k++) { const b = bots[k < n ? k : Math.floor(r() * n)]; const ok = r() < .7; b.answered++; if (ok) b.correct++; seq.push([b, ok]); }
+      return { bots, seq };
+    };
+    const { bots, seq } = mk(L);
+    const lights = seq.slice(-D.SLOTS.length).map((e, k) => {
+      const b = e[0], ok = e[1], s = D.SLOTS[k];
+      const c = D.COLS[b.col];
+      return { r: (((k * 47) % 41) - 20), x: (s[0] - 26).toFixed(1), y: (s[1] - 26).toFixed(1), o: this.orn(b.av, b.col), op: ok ? 1 : .5, glow: ok ? "drop-shadow(0 0 6px " + c + ") drop-shadow(0 0 14px " + c + ")" : "none", d: ((k * 0.37) % 2.8).toFixed(2) };
+    });
+    const next = L < 100 ? 100 : L < 250 ? 250 : null;
+    const mtext = next === 100 ? (100 - L) + " more until the bow lights up" : next === 250 ? (250 - L) + " more until it snows" : "It's snowing. Keep going!";
+    const nb = Math.min(15, 2 + Math.floor(L / 18));
+    const balls = D.BRANDPOS.slice(0, nb).map((p, i) => ({ r: (((i * 53) % 31) - 15), x: (p[0] - 33).toFixed(1), y: (p[1] - 39).toFixed(1), logo: "" + D.LOGOS[i][1] + ".svg", n: D.LOGOS[i][0], d: (0.3 + i * 0.25).toFixed(2), w: (-(i * 0.7) % 2.6).toFixed(2) }));
+    const faces = bots.slice(-7).reverse().map(b => ({ o: this.orn(b.av, b.col) }));
+    const more = bots.length > 7 ? "+" + (bots.length - 7) : "";
+    const jb = bots.length ? bots[(bots.length - 1 + Math.floor(this.st("ji", 0))) % bots.length] : null;
+    const join = jb ? [{ name: jb.name, o: this.orn(jb.av, jb.col), key: this.st("ji", 0) }] : [];
+    const snow = [];
+    if (L >= 250) { const q = this.rng(9);
+      for (let i = 0; i < 110; i++) snow.push({ x: (q() * 100).toFixed(2), s: (2 + q() * 6).toFixed(1), v: (9 + q() * 12).toFixed(1), d: (-q() * 20).toFixed(1) }); }
+    const podSrc = bots.length >= 3 ? bots : mk(260).bots;
+    const top = podSrc.slice().sort((a, b) => b.correct - a.correct).slice(0, 3);
+    const pc = ["#F2AF04", "#F3EDE2", "#E07A3F"], delays = [2.7, 0.9, 4.5];
+    const pod = [1, 0, 2].map(i => ({ cls: i === 0 ? "pl first" : "pl", rk: i + 1, c: pc[i], o: this.orn(top[i].av, top[i].col), name: top[i].name, score: top[i].correct, d: delays[i] }));
+    return {
+      lights, total: L, players: bots.length, bar: next ? (L / next * 100).toFixed(1) : 100, mtext,
+      bowOp: L >= 100 ? 1 : .6, bowFilter: L >= 100 ? "drop-shadow(0 0 14px #E63027)" : "none",
+      join, empty: !L, snow, pod, balls, faces, more
+    };
+  }
+
+  renderVals() {
+    const D = this.D(), P = this.props;
+    const ctl = P.controls ?? true;
+    const view = this.st("view", P.view ?? "phone");
+    const player = this.st("player", P.player ?? "new");
+    const answer = this.st("answer", P.answer ?? "none");
+    const timer = this.st("timer", P.timer ?? "full");
+    const lightsN = Number(this.st("lights", P.lights ?? 64)) || 0;
+    const revealOn = !!this.st("reveal", P.reveal ?? false);
+    let screen = this.st("screen", P.startScreen ?? "onb1");
+    if (this.st("screen", undefined) === undefined && player === "returning" && screen === "onb1") screen = "intro";
+    let ci0 = Math.max(0, Math.min(4, Number(P.card ?? 1) - 1));
+    if (screen === "quiz1") screen = "quiz";
+    if (screen === "quiz5") { screen = "quiz"; ci0 = 4; }
+    const ci = Math.max(0, Math.min(4, this.st("ci", ci0)));
+
+    const go = (sc) => () => this.setState({ screen: sc });
+    const nameSel = this.st("name", "Jingle Bug"), own = this.st("own", "");
+    const name = (own.trim() || nameSel).slice(0, 20);
+    const shapeI = this.st("shape", 7), colI = this.st("col", 0);
+    const me = this.orn(shapeI, colI);
+    const rn = this.st("rn", 0);
+
+    const isQuiz = screen === "quiz";
+    const idx = D.GAMES.indexOf(screen);
+    const s = { onb1: screen === "onb1", onb2: screen === "onb2", onb3: screen === "onb3", setup: screen === "setup", ready: screen === "ready", intro: screen === "intro",
+      game: idx >= 0, quiz: isQuiz, swipe: screen === "swipe", sacks: screen === "sacks", claim: screen === "claim", end: screen === "end" };
+
+    // ---- setup
+    const no = this.st("no", 0);
+    const set = []; for (let i = 0; i < 6; i++) set.push(D.NAMES[(no * 6 + 9 + i) % 16]);
+    if (!own && set.indexOf(nameSel) < 0) set[0] = nameSel;
+    const chips = set.map(n => ({ label: n, on: !own && n === nameSel, cls: (!own && n === nameSel) ? "chip on" : "chip", click: () => this.setState({ name: n, own: "" }) }));
+    const shapes = D.SHAPES.map((_, i) => ({ n: i + 1, on: i === shapeI, cls: i === shapeI ? "on" : "", o: this.orn(i, colI), click: () => this.setState({ shape: i }) }));
+    const colours = D.COLS.map((c, i) => ({ n: i + 1, c, on: i === colI, cls: i === colI ? "on" : "", click: () => this.setState({ col: i }) }));
+
+    // ---- onboarding pictures
+    const G = [["Ho-ho-Quiz",2,0,-3],["Santa's Sacks",4,1,2],["Claim Match",6,5,2],["Naughty or Nice",7,3,-2]];
+    const games = G.map((g, i) => ({ label: g[0], o: this.orn(g[1], g[2]), r: g[3], d: (.15 + i * .15).toFixed(2) }));
+    const onbTok = D.ONB.map((t, i) => ({ x: (t[0] - 12).toFixed(1), y: (t[1] - 12).toFixed(1), o: this.orn(t[2], t[3]), d: (.3 + i * .12).toFixed(2) }));
+
+    // ---- round: ONE game, 5 cards (Santa's Sacks: one card, 5 ornaments)
+    const right = "Correct! Your ornament lights up.", notq = "Not quite, but your ornament still goes up.";
+    let qz = { opts: [] };
+    if (isQuiz) {
+      const Q = D.QZ[ci], cs = this.quizState(ci, answer), ok = this.quizOk(ci, cs), key = "quiz-" + ci;
+      qz = {
+        kind: "Ho-ho-Quiz" + (Q.multi ? " · pick all that apply" : ""), q: Q.q, done: cs.done,
+        showCheck: Q.multi && !cs.done,
+        opts: Q.o.map((label, i) => {
+          const sel = cs.sel.indexOf(i) >= 0, isR = Q.a.indexOf(i) >= 0;
+          const cls = "opt" + (cs.done ? (isR ? " ok" : sel ? " bad" : "") : (sel ? " sel" : ""));
+          return { label, cls, on: sel, click: () => {
+            if (cs.done) return;
+            if (Q.multi) this.setPick(key, { sel: sel ? cs.sel.filter(x => x !== i) : cs.sel.concat([i]), done: false });
+            else this.setPick(key, { sel: [i], done: true });
+          } };
+        }),
+        check: () => { if (cs.sel.length) this.setPick(key, { sel: cs.sel, done: true }); },
+        factTitle: ok ? right : notq, fact: Q.f, cartCls: ok ? "ok" : "no"
+      };
+    }
+
+    // swipe
+    const SW = D.SW5[ci], ss = this.swipeState(ci, answer), drag = this.st("dx", 0), dragging = this.st("drag", false);
+    const decide = (yes) => { const p = Object.assign({}, this.picks()); p["swipe-" + ci] = { yes, done: true }; this.setState({ dx: 0, drag: false, picks: p }); };
+    const swOk = ss.done && ss.yes === SW.a;
+    const sw = {
+      cls: SW.brand ? "brand" : "", bg: SW.brand || "#FFFFFF",
+      s: SW.s, f: SW.f, done: ss.done, open: !ss.done, factTitle: swOk ? right : notq, cartCls: swOk ? "ok" : "no",
+      dx: ss.done ? 0 : drag, rot: ss.done ? (ss.yes ? 3 : -3) : (drag / 18).toFixed(1), tr: dragging ? "none" : "transform .35s",
+      tlO: ss.done ? (ss.yes ? 0 : 1) : Math.max(0, -drag / 90).toFixed(2),
+      trO: ss.done ? (ss.yes ? 1 : 0) : Math.max(0, drag / 90).toFixed(2),
+      myth: () => { if (!ss.done) decide(false); }, yes: () => { if (!ss.done) decide(true); },
+      down: (e) => { if (ss.done) return; this._x0 = e.clientX; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} this.setState({ drag: true, dx: 0 }); },
+      move: (e) => { if (this._x0 == null) return; this.setState({ dx: e.clientX - this._x0 }); },
+      up: () => { if (this._x0 == null) return; this._x0 = null; const d = this.st("dx", 0); if (Math.abs(d) > 80) decide(d > 0); else this.setState({ dx: 0, drag: false }); }
+    };
+
+    // sacks: drag the brand ornament into its community's sack (tap a sack works too)
+    const PL = D.PLATS[rn % D.PLATS.length], items = PL.items;
+    const ks = this.sacksState(answer, timer, items), flash = this.st("flash", null);
+    const item = items[Math.min(ks.k, 4)];
+    const nRight = ks.drops.filter(d => d.ok).length;
+    const dg = this.st("dg", null), over = this.st("over", null);
+    const dropInto = (id) => {
+      if (ks.done || this._flash) return;
+      const ok = id === item[1]; this._flash = true;
+      this.setState({ dg: null, over: null, flash: { pick: id, ok, to: item[1] } });
+      this._ft = setTimeout(() => {
+        this._flash = false;
+        const k = ks.k + 1, drops = ks.drops.concat([{ i: ks.k, to: id, ok }]);
+        this.setState({ flash: null, picks: Object.assign({}, this.picks(), { sacks: { k, drops, left: ks.left, done: k >= 5, timeout: false } }) });
+      }, ok ? 450 : 1000);
+    };
+    const sackAt = (x, y) => { try { const els = document.elementsFromPoint(x, y); for (const el of els) { const s = el.closest && el.closest("[data-k]"); if (s) return s.getAttribute("data-k"); } } catch (e) {} return null; };
+    const sk = {
+      playing: !ks.done, done: ks.done, item: item[0], logo: item[2], left: ks.left, num: Math.min(ks.k + 1, 5),
+      tw: (ks.left / 30 * 100).toFixed(1), timerCls: !ks.done && ks.left <= 6 ? "low" : "",
+      nRight, score: nRight + " of 5", sub: "in the right box" + (ks.timeout ? " · time's up" : ""),
+      plat: PL.plat, platC: PL.c, ai: PL.ai, showCnt: screen === "sacks" && !ks.done,
+      cdots: [0,1,2,3,4].map(i => ({ cls: i < ks.k ? "done" : i === ks.k ? "on" : "" })),
+      dx: dg ? dg.dx : 0, dy: dg ? dg.dy : 0, hangCls: dg ? "drag" : (flash ? "gone" : ""),
+      down: (e) => { if (ks.done || this._flash) return; this._p0 = [e.clientX, e.clientY]; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} this.setState({ dg: { dx: 0, dy: 0 } }); },
+      move: (e) => { if (!this._p0) return; this.setState({ dg: { dx: e.clientX - this._p0[0], dy: e.clientY - this._p0[1] }, over: sackAt(e.clientX, e.clientY) }); },
+      up: (e) => { if (!this._p0) return; this._p0 = null; const id = sackAt(e.clientX, e.clientY); if (id) dropInto(id); else this.setState({ dg: null, over: null }); },
+      cartCls: nRight >= 4 ? "ok" : "no",
+      factTitle: nRight >= 4 ? "Santa approves." : "Santa will sort the rest.",
+      sacks: PL.com.map(id => ({
+        id, n: D.COM[id].n, c: D.COM[id].c, ic: D.ICONS[id], tile: D.COM[id].t || "", drawn: !D.COM[id].t, dis: ks.done || !!flash,
+        cls: flash ? (flash.pick === id ? (flash.ok ? "ok" : "bad") : (!flash.ok && flash.to === id ? "hint2" : "")) : (over === id ? "over" : ""),
+        drops: ks.drops.filter(d => d.to === id).map(d => ({ logo: items[d.i][2], cls: d.ok ? "" : "dim" })),
+        click: () => dropInto(id)
+      }))
+    };
+
+    // claim
+    const C = D.CL5[ci], cs2 = this.claimState(ci, answer);
+    const cl = {
+      s: C.s, done: cs2.done, name: D.COM[C.k].n, factTitle: cs2.k === C.k ? right : notq, cartCls: cs2.k === C.k ? "ok" : "no",
+      opts: C.o.map(k => ({ n: D.COM[k].n, c: D.COM[k].c, ic: D.ICONS[k], tile: D.COM[k].t || "", drawn: !D.COM[k].t,
+        cls: "opt copt" + (cs2.done ? (k === C.k ? " ok" : k === cs2.k ? " bad" : " dim") : ""),
+        click: () => { if (!cs2.done) this.setPick("claim-" + ci, { k, done: true }); } }))
+    };
+
+    // progress dots + next
+    const prog = screen === "sacks" ? ks.k : ci;
+    const dots = [0,1,2,3,4].map(i => ({ cls: (i % 2 ? "sq " : "") + (i < prog ? "on" : "") }));
+    const lastCard = screen === "sacks" || ci >= 4;
+    const next = () => { if (lastCard) this.setState({ screen: "end", lastGame: screen }); else this.setState({ ci: ci + 1, dx: 0, drag: false }); };
+    const nextLabel = lastCard ? "Finish round" : "Next card";
+    const pickGame = () => { const last = this.st("lastGame", screen); const pool = D.GAMES.filter(g => g !== last); return pool[Math.floor(Math.random() * pool.length)]; };
+    const startRandom = () => this.setState({ screen: pickGame(), ci: 0, picks: {}, rn: rn + 1 });
+
+    // ---- round done
+    const pk = this.picks(), lg = this.st("lastGame", "quiz");
+    let rl = [];
+    if (lg === "sacks") { if (pk.sacks) rl = pk.sacks.drops.map(d => d.ok); }
+    else for (let i = 0; i < 5; i++) { const v = pk[lg + "-" + i]; if (v && v.done) rl.push(lg === "quiz" ? this.quizOk(i, v) : lg === "swipe" ? v.yes === D.SW5[i].a : v.k === D.CL5[i].k); }
+    if (!rl.length) rl = answer === "wrong" ? [false, true, false, false, true] : [true, true, false, true, true];
+    const endLights = rl.map((ok, i) => ({ cls: ok ? "" : "dim", d: (i * .08).toFixed(2) }));
+    const endGame = D.GNAME[lg] || "Ho-ho-Quiz";
+
+    // ---- festive layer (seeded, same on every board)
+    const q = this.rng(17), pSnow = [];
+    for (let i = 0; i < 38; i++) pSnow.push({ x: (q() * 100).toFixed(1), s: (2 + q() * 3.5).toFixed(1), v: (10 + q() * 12).toFixed(1), d: (-q() * 22).toFixed(1) });
+    const pSparks = [[60,196,9,2.2],[330,232,13,.6],[300,40,10,2.6],[40,40,9,1.4],[200,30,8,1.7]].map(a => ({ x: a[0], y: a[1], s: a[2], d: a[3] }));
+    const prSparks = [[300,300,22,0],[380,520,16,1.2],[1520,120,20,.5],[1540,620,18,2],[260,90,14,1.6],[1490,820,14,.9],[420,700,12,2.4],[1560,380,12,1.1]].map(a => ({ x: a[0], y: a[1], s: a[2], d: a[3] }));
+
+    // ---- projector
+    const pr = view === "projector" ? this.projector(lightsN) : { lights: [], join: [], snow: [], pod: [], balls: [], faces: [] };
+    const fi = this.st("fi", 0) % D.FACTS.length;
+    const fact = { k: D.FACTS[fi][0] };
+    const factOne = [{ t: D.FACTS[fi][1] }];
+    const factDots = D.FACTS.map((_, i) => ({ cls: i === fi ? "on" : "" }));
+
+    this._cur = { view, screen, sk: ks };
+
+    // ---- control rail
+    const segs = (opts, cur, key, extra) => opts.map(o => ({ label: o[1], cls: String(o[0]) === String(cur) ? "on" : "", click: () => this.setState(Object.assign({ [key]: o[0] }, extra ? extra(o[0]) : {})) }));
+    const NAV = [
+      ["Onboarding", "1", "Welcome", "onb1"], [null, "2", "Four games", "onb2"], [null, "3", "The prize", "onb3"], [null, "4", "Name & ornament", "setup"], [null, "5", "Ornament ready", "ready"],
+      ["A round · one game, picked at random", "", "Ho-ho-Quiz round", "quiz"], [null, "", "Naughty or Nice round", "swipe"], [null, "", "Santa's Sacks round", "sacks"], [null, "", "Claim Match round", "claim"],
+      ["After the round", "", "Round done", "end"], [null, "", "Returning player", "intro"]
+    ];
+    const rNav = NAV.map(n => ({ head: n[0], num: n[1], label: n[2], tag: "", dis: false, cls: n[3] === screen && view === "phone" ? "on" : "",
+      click: () => this.setState({ screen: n[3], view: "phone", ci: 0, picks: {}, lastGame: D.GAMES.indexOf(n[3]) >= 0 ? n[3] : this.st("lastGame", "quiz"), player: n[3] === "intro" ? "returning" : player }) }));
+
+    return {
+      ctl, revealOn, s, me, name, own, chips, shapes, colours, games, onbTok, dots, qz, sw, sk, cl, endLights,
+      next, nextLabel, endGame,
+      rCard: segs([[0,"1"],[1,"2"],[2,"3"],[3,"4"],[4,"5"]], ci, "ci", () => ({ dx: 0, drag: false })),
+      endN: rl.length, endOk: rl.filter(Boolean).length, cardNum: prog + 1,
+      pSnow, pSparks, prSparks,
+      pr, fact, factOne, factDots,
+      isPhone: view === "phone", isProj: view === "projector",
+      rootMod: ctl ? "ctl" : (P.live ? "live" : "static"),
+      showStrip: screen !== "onb1", stripCls: screen === "onb2" ? "in" : "",
+      stageMod: ctl ? "stage" : "",
+      phoneMod: ctl ? "framed" : "",
+      projMod: ctl ? "scaled" : "",
+      phoneOnly: view === "phone" ? "" : "off",
+      projOnly: view === "projector" ? "" : "off",
+      rViews: segs([["phone","Phone"],["projector","Projector"]], view, "view"),
+      rNav,
+      rAnswer: segs([["none","None"],["right","Right"],["wrong","Wrong"]], answer, "answer", () => ({ picks: {} })),
+      rTimer: segs([["full","Full"],["low","Running out"]], timer, "timer", () => ({ picks: {} })),
+      rPlayer: segs([["new","New"],["returning","Returning"]], player, "player", (v) => ({ screen: v === "returning" ? "intro" : "onb1", picks: {} })),
+      rLights: segs([[0,"0"],[64,"64"],[128,"128"],[260,"260"]], lightsN, "lights"),
+      rReveal: segs([[false,"Off"],[true,"On"]], revealOn, "reveal"),
+      goOnb2: go("onb2"), goOnb3: go("onb3"), goSetup: go("setup"), goReady: go("ready"),
+      startRound: startRandom,
+      playAgain: startRandom,
+      shuffle: () => this.setState({ no: no + 1 }),
+      onOwn: (e) => this.setState({ own: e.target.value }),
+      reset: () => this.setState({ screen: "onb1", view: "phone", player: "new", answer: "none", timer: "full", picks: {}, name: "Jingle Bug", own: "", shape: 7, col: 0, no: 0, rn: 0, flash: null, dx: 0 })
+    };
+  }
+}
+</script>
+</body>
+</html>
