@@ -478,6 +478,9 @@ class Component extends DCLogic {
       SLOTS: [[972.5,184],[948.1,754],[1021.4,109],[899.2,829],[1070.3,184],[850.3,754],[1119.2,109],[801.4,829],[1168.1,184],[752.5,754],[1217,109],[703.6,829],[1265.9,184],[656.2,753.4],[1318.4,113.6],[588.4,815.1],[1335.3,198.3],[574.1,724.6],[1413.4,161.4],[484.7,744.9],[1386.4,243.5],[516.8,659],[1472.6,249.9],[429.1,632.7],[1408.6,308],[499,572.7],[1484,352.7],[424,523.8],[1409,401.6],[499,474.9],[1484,450.5],[424,426.1],[1409,499.4],[499,377.2],[1484,548.3],[424,328.3],[1408.6,593],[502.5,283.5],[1472.6,651.1],[449.6,208.6],[1386.4,657.5],[541.2,205.5],[1413.4,739.6],[532,114.3],[1335.3,702.7],[613.3,156.7],[1318.4,787.4],[650.2,72.8],[1265.9,717],[703.6,147],[1217,792],[752.5,72],[1168.1,717],[801.4,147],[1119.2,792],[850.3,72],[1070.3,717],[899.2,147],[1021.4,792],[948.1,72],[972.5,717],[996.9,147],[923.6,792],[1045.8,72],[874.7,717],[1094.7,147],[825.8,792],[1143.6,72],[776.9,717],[1192.5,147],[728,792],[1241.4,72],[679.1,717],[1288.8,147.6],[626.6,787.4],[1356.6,85.9],[609.7,702.7],[1370.9,176.4],[531.6,739.6],[1460.3,156.1],[558.6,657.5],[1428.2,242],[472.4,651.1],[1515.9,268.3],[536.4,593],[1446,328.3],[461,548.3],[1521,377.2],[536,499.4],[1446,426.1],[461,450.5],[1521,474.9],[536,401.6],[1446,523.8],[461,352.7],[1521,572.7],[536.4,308],[1442.5,617.5],[472.4,249.9],[1495.4,692.4],[558.6,243.5],[1403.8,695.5],[531.6,161.4],[1413,786.7],[609.7,198.3],[1331.7,744.3],[626.6,113.6],[1294.8,828.2],[679.1,184],[1241.4,754],[728,109],[1192.5,829],[776.9,184],[1143.6,754],[825.8,109],[1094.7,829],[874.7,184],[1045.8,754],[923.6,109],[996.9,829]],
       FACTS: [
         ["Tonight's riddle","How long would it take to watch our whole video archive?"],
+        ["Tonight's riddle","All our articles: how many Harry Potter series long?"],
+        ["Tonight's riddle","Which month brings the most new content?"],
+        ["Tonight's riddle","How many phones would our video backup fill?"],
         ["The new home","One stream for everyone. Newest first."],
         ["Tonight's riddle","How many experts have their own page?"],
         ["Five new communities","JAXenter · BASTA! · AI Native · Platform Engineering & Security · Agentic Web"],
@@ -502,6 +505,33 @@ class Component extends DCLogic {
         { q: "How many experts have their own page in the new home?", o: ["650","1,800","12,000","4,400"], a: [3], wrong: [1], multi: false, f: "About 4,400 expert pages." },
         { q: "When does the new home go live?", o: ["24 Dec 2026","1 Jan 2027","1 Apr 2027","When the sprint ends"], a: [1], wrong: [3], multi: false, f: "New year, new home." },
         { q: "Which of these are true about the new home? Pick all that apply.", o: ["Everyone sees the same stream","The newest content comes first","An algorithm ranks it differently for each person","You're asked about yourself only after your first real read"], a: [0,1,3], wrong: [0,2], multi: true, f: "One stream for everyone, newest first. Personal extras come on top, as bubbles." }
+      ],
+      // extra cards: David's facts (1 Dec) + Platform 2027 docs (Content Supply in Numbers, Jan–Jun 2026). Rounds draw from QZ singles + QX, and SW5 + SX.
+      QX: [
+        { id: "q-len", q: "What's the average length of one of our videos?", o: ["18 min", "34 min", "56 min", "1 h 35"], a: [2], wrong: [0], multi: false, f: "56 minutes on average." },
+        { id: "q-backup", q: "A backup of our video archive fills how many 256 GB phones?", o: ["3", "24", "150", "1,000"], a: [1], wrong: [0], multi: false, f: "About 6 TB, and it grows 2 to 2.5 TB a year." },
+        { id: "q-first", q: "What was the first video moved to the new video platform?", o: ["A JAX keynote", "A Java Magazin podcast", "A 19-minute W-JAX lunch session", "An iJS workshop"], a: [2], wrong: [0], multi: false, f: "A 19-minute lunch session from W-JAX." },
+        { id: "q-live", q: "How many live streams does the live screen show at once?", o: ["5", "9", "21", "40"], a: [2], wrong: [0], multi: false, f: "21 live streams at the same time." },
+        { id: "q-words", q: "How many words are in all our articles together?", o: ["2.4 million", "8 million", "24 million", "90 million"], a: [2], wrong: [0], multi: false, f: "About 24 million words." },
+        { id: "q-hp", q: "All our articles are as long as how many complete Harry Potter series?", o: ["3", "9", "22", "60"], a: [2], wrong: [0], multi: false, f: "About 22 complete series, all seven books each time." },
+        { id: "q-mag", q: "Which magazine has the most text?", o: ["Entwickler Magazin", "Windows Developer", "Java Magazin", "PHP Magazin"], a: [2], wrong: [0], multi: false, f: "Java Magazin, with about 6.1 million words." },
+        { id: "q-long", q: "How long is our longest single article?", o: ["4,000 words", "9,000 words", "22,000 words", "60,000 words"], a: [2], wrong: [0], multi: false, f: "About 22,000 words: a Shortcuts chapter on cloud platforms." },
+        { id: "q-steyer", q: "Which expert has the most content of all?", o: ["Manfred Steyer", "Tam Hanna", "Sebastian Springer", "Rainer Stropek"], a: [0], wrong: [1], multi: false, f: "Manfred Steyer: 863 pieces, 216 articles and 647 video lessons." },
+        { id: "q-hanna", q: "Who has written the most articles?", o: ["Manfred Steyer", "Tam Hanna", "Dr. Veikko Krypczyk", "Eberhard Wolff"], a: [1], wrong: [0], multi: false, f: "Tam Hanna, with 455 articles." },
+        { id: "q-half", q: "How many new pieces did entwickler.de publish in the first half of 2026?", o: ["600", "1,500", "4,000", "12,000"], a: [1], wrong: [0], multi: false, f: "About 1,500, roughly 8 a day." },
+        { id: "q-month", q: "Which month brought the most new content in the first half of 2026?", o: ["January", "March", "April", "June"], a: [3], wrong: [0], multi: false, f: "June. Conference season: talks from JAX, webinale and MLcon pour in." },
+        { id: "q-arts", q: "How many magazine articles arrive on entwickler.de in a typical month?", o: ["About 20", "About 50", "About 110", "About 400"], a: [2], wrong: [0], multi: false, f: "Between 96 and 125, every month of the year." },
+        { id: "q-type", q: "Which content type do we publish most?", o: ["Conference sessions", "Magazine articles", "Tutorials", "Academy courses"], a: [1], wrong: [0], multi: false, f: "Magazine articles: 46%, ahead of sessions at 40%." },
+        { id: "q-types", q: "How many content types make up the platform?", o: ["3", "7", "12", "20"], a: [1], wrong: [0], multi: false, f: "Seven, from magazine articles to academy courses." },
+        { id: "q-coms", q: "How many communities does each platform have?", o: ["3", "4", "5", "7"], a: [2], wrong: [0], multi: false, f: "Five on each platform." },
+        { id: "q-plats", q: "How many platforms does the new home run on?", o: ["1", "2", "3", "5"], a: [2], wrong: [0], multi: false, f: "Three: entwickler.de, devm.io and devmio.nl." },
+        { id: "q-brands", q: "About how many brands are in our Asset Bible: conferences, camps and magazines?", o: ["12", "25", "40", "90"], a: [2], wrong: [0], multi: false, f: "About 40." }
+      ],
+      SX: [
+        { id: "s-read", s: "Reading all our articles takes longer than watching all our videos.", a: false, f: "Myth. Reading takes about 2 months non-stop, watching about 11." },
+        { id: "s-jan", s: "Our January issue was on sale before Christmas.", a: true, f: "True. Windows Developer 1.2026 came out on 2 December 2025." },
+        { id: "s-drops", s: "Magazine articles arrive in drops: 25 to 50 on a single day.", a: true, f: "True. A whole issue lands at once." },
+        { id: "s-two", s: "A piece of content can belong to two communities at once.", a: true, f: "True. About one in five does." }
       ],
       SW5: [
         { s: "There's a dislike button.", a: false, f: "Myth. You dismiss, you don't dislike." },
@@ -530,8 +560,38 @@ class Component extends DCLogic {
   roundRl(lg) {
     const D = this.D(), pk = this.picks(); let rl = [];
     if (lg === "sacks") { if (pk.sacks) rl = pk.sacks.drops.map(d => d.ok); }
-    else for (let i = 0; i < 5; i++) { const v = pk[lg + "-" + i]; if (v && v.done) rl.push(lg === "quiz" ? this.quizOk(i, v) : lg === "swipe" ? v.yes === D.SW5[i].a : v.k === D.CL5[i].k); }
+    else for (let i = 0; i < 5; i++) { const v = pk[lg + "-" + i]; if (v && v.done) rl.push(lg === "quiz" ? this.quizOk(i, v) : lg === "swipe" ? v.yes === this.SWs()[i].a : v.k === D.CL5[i].k); }
     return rl;
+  }
+  QZ() {
+    const D = this.D(), d = this.st("qzDeal", null);
+    if (!d) return D.QZ;
+    const pool = D.QZ.filter(x => !x.multi).concat(D.QX);
+    return d.map(i => pool[i]).concat(D.QZ.filter(x => x.multi));
+  }
+  SWs() { const D = this.D(), d = this.st("swDeal", null); return d ? d.map(i => D.SW5.concat(D.SX)[i]) : D.SW5; }
+  seen(k, add) {
+    let v = []; try { v = JSON.parse(localStorage.getItem("tfbc-seen-" + k)) || []; } catch (e) {}
+    if (add) { v = v.concat(add).slice(-40); try { localStorage.setItem("tfbc-seen-" + k, JSON.stringify(v)); } catch (e) {} }
+    return v;
+  }
+  deal(g) {
+    const D = this.D(), shuf = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const pick = (items, n, key, clash) => {
+      const seen = this.seen(key), idx = items.map((_, i) => i);
+      let fresh = shuf(idx.filter(i => seen.indexOf(items[i].id || items[i].q || items[i].s) < 0));
+      if (fresh.length < n) fresh = fresh.concat(shuf(idx.filter(i => fresh.indexOf(i) < 0)));
+      const out = [];
+      for (const i of fresh) { if (out.length >= n) break; if (clash && out.some(j => clash(items[i], items[j]))) continue; out.push(i); }
+      this.seen(key, out.map(i => items[i].id || items[i].q || items[i].s));
+      return out;
+    };
+    if (g === "quiz") {
+      const pool = D.QZ.filter(x => !x.multi).concat(D.QX);
+      return { qzDeal: pick(pool, 4, "q", (a, b) => (a.id === "q-steyer" && b.id === "q-hanna") || (a.id === "q-hanna" && b.id === "q-steyer")) };
+    }
+    if (g === "swipe") return { swDeal: pick(D.SW5.concat(D.SX), 5, "s") };
+    return {};
   }
   st(k, dflt) { const s = this.state || {}; return s[k] !== undefined ? s[k] : dflt; }
   rng(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
@@ -563,15 +623,15 @@ class Component extends DCLogic {
 
   // ---------- card states (user interaction wins over the answer / timer presets) ----------
   quizState(i, answer) {
-    const Q = this.D().QZ[i], p = this.picks()["quiz-" + i];
+    const Q = this.QZ()[i], p = this.picks()["quiz-" + i];
     if (p) return p;
     if (answer === "right") return { sel: Q.a.slice(), done: true };
     if (answer === "wrong") return { sel: Q.wrong.slice(), done: true };
     return { sel: [], done: false };
   }
-  quizOk(i, cs) { const a = this.D().QZ[i].a; return cs.sel.length === a.length && cs.sel.every(x => a.indexOf(x) >= 0); }
+  quizOk(i, cs) { const a = this.QZ()[i].a; return cs.sel.length === a.length && cs.sel.every(x => a.indexOf(x) >= 0); }
   swipeState(i, answer) {
-    const p = this.picks()["swipe-" + i], a = this.D().SW5[i].a;
+    const p = this.picks()["swipe-" + i], a = this.SWs()[i].a;
     if (p) return p;
     if (answer === "right") return { yes: a, done: true };
     if (answer === "wrong") return { yes: !a, done: true };
@@ -687,7 +747,7 @@ class Component extends DCLogic {
     const right = "Correct! Your ornament lights up.", notq = "Not quite, but your ornament still goes up.";
     let qz = { opts: [] };
     if (isQuiz) {
-      const Q = D.QZ[ci], cs = this.quizState(ci, answer), ok = this.quizOk(ci, cs), key = "quiz-" + ci;
+      const Q = this.QZ()[ci], cs = this.quizState(ci, answer), ok = this.quizOk(ci, cs), key = "quiz-" + ci;
       qz = {
         kind: "Ho-ho-Quiz" + (Q.multi ? " · pick all that apply" : ""), q: Q.q, done: cs.done,
         showCheck: Q.multi && !cs.done,
@@ -706,7 +766,7 @@ class Component extends DCLogic {
     }
 
     // swipe
-    const SW = D.SW5[ci], ss = this.swipeState(ci, answer), drag = this.st("dx", 0), dragging = this.st("drag", false);
+    const SW = this.SWs()[ci], ss = this.swipeState(ci, answer), drag = this.st("dx", 0), dragging = this.st("drag", false);
     const decide = (yes) => { const p = Object.assign({}, this.picks()); p["swipe-" + ci] = { yes, done: true }; this.setState({ dx: 0, drag: false, picks: p }); };
     const swOk = ss.done && ss.yes === SW.a;
     const sw = {
@@ -774,13 +834,13 @@ class Component extends DCLogic {
     const next = () => { if (lastCard) { if (lv) lv.round(this.roundRl(screen)); this.setState({ screen: "end", lastGame: screen }); } else this.setState({ ci: ci + 1, dx: 0, drag: false }); };
     const nextLabel = lastCard ? "Finish round" : "Next card";
     const pickGame = () => { const last = this.st("lastGame", screen); const pool = D.GAMES.filter(g => g !== last); return pool[Math.floor(Math.random() * pool.length)]; };
-    const startRandom = () => this.setState({ screen: pickGame(), ci: 0, picks: {}, rn: rn + 1 });
+    const startRandom = () => { const g = pickGame(); this.setState(Object.assign({ screen: g, ci: 0, picks: {}, rn: rn + 1, qzDeal: null, swDeal: null }, this.deal(g))); };
 
     // ---- round done
     const pk = this.picks(), lg = this.st("lastGame", "quiz");
     let rl = [];
     if (lg === "sacks") { if (pk.sacks) rl = pk.sacks.drops.map(d => d.ok); }
-    else for (let i = 0; i < 5; i++) { const v = pk[lg + "-" + i]; if (v && v.done) rl.push(lg === "quiz" ? this.quizOk(i, v) : lg === "swipe" ? v.yes === D.SW5[i].a : v.k === D.CL5[i].k); }
+    else for (let i = 0; i < 5; i++) { const v = pk[lg + "-" + i]; if (v && v.done) rl.push(lg === "quiz" ? this.quizOk(i, v) : lg === "swipe" ? v.yes === this.SWs()[i].a : v.k === D.CL5[i].k); }
     if (!rl.length) rl = answer === "wrong" ? [false, true, false, false, true] : [true, true, false, true, true];
     const endLights = rl.map((ok, i) => ({ cls: ok ? "" : "dim", d: (i * .08).toFixed(2) }));
     const endGame = D.GNAME[lg] || "Ho-ho-Quiz";
