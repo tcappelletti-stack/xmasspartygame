@@ -90,6 +90,7 @@ body{margin:0}
   <div class="grp {{projOnly}}">
     <div class="gl">Winner reveal <i>· projector</i></div>
     <div class="seg"><sc-for list="{{ rReveal }}" as="o" hint-placeholder-count="2"><button type="button" class="{{o.cls}}" onClick="{{o.click}}">{{o.label}}</button></sc-for></div>
+    <div class="seg"><sc-for list="{{ rRstep }}" as="o" hint-placeholder-count="4"><button type="button" class="{{o.cls}}" onClick="{{o.click}}">{{o.label}}</button></sc-for></div>
   </div>
   <div class="grp">
     <div class="gl">Feed exploration <i>· 1 · 2 · 4</i></div>
@@ -161,7 +162,7 @@ body{margin:0}
           <div class="gm" style="animation-delay: 0.60s"><div class="gmc" style="transform: rotate(-2deg)"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-13 24 24)"><rect x="13" y="8" width="22" height="32" rx="4" fill="#C2362B"></rect></g><g transform="rotate(9 24 24)"><rect x="13" y="8" width="22" height="32" rx="4" fill="#FFFFFF" stroke="#DDD3C1" stroke-width="1.5"></rect><circle cx="32" cy="11" r="4.5" fill="#F2AF04"></circle><rect x="17" y="21" width="14" height="3" rx="1.5" fill="#18231D"></rect><rect x="17" y="27" width="9" height="3" rx="1.5" fill="#18231D"></rect></g></svg>Naughty or Nice</div></div>
       </div>
       <h2 class="serif">Four tiny games</h2>
-      <p>Each round is one of them, picked at random: 5 cards, about a minute. Every answer hangs your ornament on the garland on the big screen.</p>
+      <p>Every round mixes them up, about a minute, and sometimes there's a surprise game. Every answer hangs your ornament on the garland on the big screen.</p>
     </div>
     <div class="onav">
       <div class="odots"><i></i><i class="on"></i><i></i></div>
@@ -187,8 +188,8 @@ body{margin:0}
           <text x="120" y="172" text-anchor="middle" font-size="44" font-weight="800" fill="#F3EDE2" font-family="Instrument Sans">?</text>
         </svg>
       </div>
-      <h2 class="serif">Play and win an AirTag!</h2>
-      <p>Scores stay hidden all night. At the end the top players are revealed on the big screen. 1st place wins an AirTag or Samsung tag, 2nd place a secret prize.</p>
+      <h2 class="serif">Play and win a surprise!</h2>
+      <p>Scores stay hidden all night. At the end the top 3 are revealed on the big screen, and each of them wins a surprise prize.</p>
     </div>
     <div class="onav">
       <div class="odots"><i></i><i></i><i class="on"></i></div>
@@ -245,9 +246,9 @@ body{margin:0}
       <h1 class="serif wbn">{{name}}</h1>
     </div>
     <div class="rcards" aria-live="polite">
-      <div class="rc"><b>1 minute</b> a round, one game picked at random</div>
+      <div class="rc"><b>1 minute</b> a round, a mix of games (and maybe a surprise)</div>
       <div class="rc"><b>Every answer</b> lights your ornament on the big screen</div>
-      <div class="rc"><b>Best score</b> wins an AirTag, 2nd a secret prize</div>
+      <div class="rc"><b>Top 3</b> win a surprise prize</div>
     </div>
     <div class="rdots" aria-hidden="true"><i></i><i></i><i></i></div>
     <div style="margin-top: 18px"><button type="button" class="primary" onClick="{{startRound}}">Play a round</button></div>
@@ -260,7 +261,7 @@ body{margin:0}
     <div class="top">
       <svg viewBox="0 0 48 48" class="tok" style="width: 40px; height: 40px" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="{{me.bg}}"></circle><path d="{{me.d}}" fill="{{me.fg}}" fill-rule="evenodd"></path></svg>
       <b>{{name}}</b>
-      <div class="dots" aria-label="Card {{cardNum}} of 5"><sc-for list="{{ dots }}" as="d" hint-placeholder-count="5"><i class="{{d.cls}}"></i></sc-for></div>
+      <div class="dots" aria-label="Card {{cardNum}} of {{cardTot}}"><sc-for list="{{ dots }}" as="d" hint-placeholder-count="6"><i class="{{d.cls}}"></i></sc-for></div>
     </div>
 
     <!-- Ho-ho-Quiz (cards 1 and 5) -->
@@ -273,7 +274,7 @@ body{margin:0}
         <sc-for list="{{ qz.opts }}" as="o" hint-placeholder-count="4"><button type="button" class="{{o.cls}}" aria-pressed="{{o.on}}" disabled="{{qz.done}}" onClick="{{o.click}}">{{o.label}}</button></sc-for>
       </div>
       <sc-if value="{{ qz.showCheck }}" hint-placeholder-val="{{ false }}"><button type="button" class="primary next" onClick="{{qz.check}}">Check</button></sc-if>
-      <sc-if value="{{ qz.foot }}" hint-placeholder-val="{{ false }}"><div class="pfoot"><span><svg viewBox="0 0 24 24" class="fi" aria-hidden="true"><path d="M12 5l6 7h-4v7h-4v-7H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg> {{qz.up}}</span><span><svg viewBox="0 0 24 24" class="fi" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg></span><span class="pdis">Dismiss</span></div></sc-if>
+      <sc-if value="{{ qz.foot }}" hint-placeholder-val="{{ false }}"><div class="pfoot"><span><svg viewBox="0 0 24 24" class="fi" aria-hidden="true"><path d="M12 5l6 7h-4v7h-4v-7H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg> {{qz.up}}</span><span><svg viewBox="0 0 24 24" class="fi" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg></span></div></sc-if>
       <sc-if value="{{ qz.done }}" hint-placeholder-val="{{ false }}">
         <div class="cart {{qz.cartCls}}"><i class="cf l"></i><i class="cf r"></i><div class="cb"><b>{{qz.factTitle}}</b>{{qz.fact}}</div></div>
         <button type="button" class="primary next" onClick="{{next}}">{{nextLabel}}</button>
@@ -370,6 +371,53 @@ body{margin:0}
       </sc-if>
     </div>
     </sc-if>
+
+    <!-- Surprise: Garland Snake (random, just for fun) -->
+    <sc-if value="{{ s.snake }}" hint-placeholder-val="{{ false }}">
+    <div class="card snk">
+      <span class="kind">Surprise! Garland Snake</span>
+      <p class="hint">{{sn.hint}}</p>
+      <div class="snhud"><span>🎄 {{sn.eaten}} eaten</span><span>{{sn.left}}s</span></div>
+      <div class="snb" style="width: {{sn.w}}px; height: {{sn.h}}px" onPointerDown="{{sn.down}}" onPointerUp="{{sn.up}}" onPointerCancel="{{sn.up}}">
+        <img class="snf" src="{{sn.food.img}}" alt="" draggable="false" style="left: {{sn.food.x}}px; top: {{sn.food.y}}px">
+        <sc-for list="{{ sn.tail }}" as="g" hint-placeholder-count="4"><img class="sns" src="{{g.img}}" alt="" draggable="false" style="left: {{g.x}}px; top: {{g.y}}px"></sc-for>
+        <svg viewBox="0 0 48 48" class="sns head" style="left: {{sn.head.x}}px; top: {{sn.head.y}}px" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="{{me.bg}}"></circle><path d="{{me.d}}" fill="{{me.fg}}" fill-rule="evenodd"></path></svg>
+        <sc-if value="{{ sn.over }}" hint-placeholder-val="{{ false }}"><div class="snover"><b class="sntitle">{{sn.title}}</b><p class="snsub">{{sn.sub}}</p></div></sc-if>
+      </div>
+      <sc-if value="{{ sn.playing }}" hint-placeholder-val="{{ true }}">
+        <div class="snpad"><button type="button" aria-label="Left" onClick="{{sn.l}}">←</button><button type="button" aria-label="Up" onClick="{{sn.u}}">↑</button><button type="button" aria-label="Down" onClick="{{sn.d}}">↓</button><button type="button" aria-label="Right" onClick="{{sn.r}}">→</button></div>
+      </sc-if>
+      <sc-if value="{{ sn.over }}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="primary next" onClick="{{next}}">{{nextLabel}}</button>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <!-- Surprise: Feed-Man (random, just for fun) -->
+    <sc-if value="{{ s.pacman }}" hint-placeholder-val="{{ false }}">
+    <div class="card snk pmk">
+      <span class="kind">Surprise! Feed-Man</span>
+      <p class="hint">{{pm.hint}}</p>
+      <div class="snhud"><span>🎄 {{pm.eaten}} · {{pm.lives}}</span><span>{{pm.left}}s</span></div>
+      <div class="snb pmb" style="width: {{pm.w}}px; height: {{pm.h}}px" onPointerDown="{{pm.down}}" onPointerUp="{{pm.up}}" onPointerCancel="{{pm.up}}">
+        <sc-for list="{{ pm.walls }}" as="w" hint-placeholder-count="8"><div class="pmw {{w.cls}}" style="left: {{w.x}}px; top: {{w.y}}px; width: {{w.w}}px; height: {{w.h}}px"><i></i><em class="pmt">{{w.t}}</em></div></sc-for>
+        <sc-for list="{{ pm.pels }}" as="d" hint-placeholder-count="20"><i class="pmp" style="left: {{d.x}}px; top: {{d.y}}px"></i></sc-for>
+        <sc-for list="{{ pm.prizes }}" as="d" hint-placeholder-count="4"><img class="pmz" src="{{d.img}}" alt="" draggable="false" style="left: {{d.x}}px; top: {{d.y}}px"></sc-for>
+        <sc-for list="{{ pm.hearts }}" as="d" hint-placeholder-count="2"><svg viewBox="0 0 24 24" class="pmh" style="left: {{d.x}}px; top: {{d.y}}px" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10Z" fill="#E63027"></path></svg></sc-for>
+        <sc-for list="{{ pm.bonus }}" as="d" hint-placeholder-count="0"><span class="pmei" style="left: {{d.x}}px; top: {{d.y}}px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.98 10.86C8.52 10.3 9.7 9.06 10.17 7.5L11.19 4.14C11.3 3.8 11.61 3.57 11.96 3.57C12.32 3.57 12.63 3.8 12.74 4.14L13.76 7.5C14.23 9.06 15.41 10.3 16.94 10.86L19.74 11.88C20.11 12.02 20.36 12.37 20.36 12.76C20.36 13.16 20.11 13.51 19.74 13.64L16.94 14.66C15.41 15.22 14.23 16.47 13.76 18.03L12.74 21.38C12.63 21.72 12.32 21.96 11.96 21.96C11.61 21.96 11.3 21.72 11.19 21.38L10.17 18.03C9.7 16.47 8.52 15.22 6.98 14.66L4.19 13.64C3.82 13.51 3.57 13.16 3.57 12.76C3.57 12.37 3.82 12.02 4.19 11.88Z" fill="none" stroke="#FFFFFF" stroke-width="1.8"></path><circle cx="19.07" cy="5.04" r="1.47" fill="#FFFFFF"></circle></svg></span></sc-for>
+        <sc-for list="{{ pm.ghosts }}" as="g" hint-placeholder-count="3"><svg viewBox="0 0 48 48" class="pmg {{g.cls}}" style="left: {{g.x}}px; top: {{g.y}}px" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="{{g.o.bg}}"></circle><path d="{{g.o.d}}" fill="{{g.o.fg}}" fill-rule="evenodd"></path></svg></sc-for>
+        <svg viewBox="0 0 48 48" class="sns head pmme" style="left: {{pm.me.x}}px; top: {{pm.me.y}}px" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="{{me.bg}}"></circle><path d="{{me.d}}" fill="{{me.fg}}" fill-rule="evenodd"></path></svg>
+        <sc-if value="{{ pm.over }}" hint-placeholder-val="{{ false }}"><div class="snover"><b class="sntitle">{{pm.title}}</b><p class="snsub">{{pm.sub}}</p></div></sc-if>
+      </div>
+      <sc-if value="{{ pm.playing }}" hint-placeholder-val="{{ true }}">
+        <div class="snpad"><button type="button" aria-label="Left" onClick="{{pm.l}}">←</button><button type="button" aria-label="Up" onClick="{{pm.u}}">↑</button><button type="button" aria-label="Down" onClick="{{pm.d}}">↓</button><button type="button" aria-label="Right" onClick="{{pm.r}}">→</button></div>
+      </sc-if>
+      <sc-if value="{{ pm.over }}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="primary next" onClick="{{next}}">{{nextLabel}}</button>
+      </sc-if>
+    </div>
+    </sc-if>
+    <button type="button" class="link exitg" onClick="{{exitRound}}">Dismiss and exit game</button>
   </section>
   </sc-if>
 
@@ -394,7 +442,7 @@ body{margin:0}
     </div>
     </sc-if>
     <div style="margin-top: 18px"><button type="button" class="primary" onClick="{{playAgain}}">Play another round</button></div>
-    <p class="small">Next round: another game, picked at random.</p>
+    <p class="small">Next round: a new mix, maybe with a surprise.</p>
   </section>
   </sc-if>
 
@@ -428,7 +476,7 @@ body{margin:0}
     <i class="pin" aria-hidden="true"></i>
     <sc-if value="{{ cityName }}" hint-placeholder-val="{{ false }}"><div class="cityk">{{cityName}}</div></sc-if>
     <h1 class="serif t">The <span class="xm">Feed</span><br>Before<br>Christmas</h1>
-    <p class="inv rot"><span>Join the Xmas<br>game &amp; Win!</span><span>Win an AirTag<br>or a secret prize!</span><span>1-minute rounds,<br>scan &amp; play!</span><span>Light up<br>the garland!</span></p>
+    <p class="inv rot"><span>Join the Xmas<br>game &amp; Win!</span><span>Top 3 win<br>a surprise prize!</span><span>1-minute rounds,<br>scan &amp; play!</span><span>Light up<br>the garland!</span></p>
     <div class="faces">
       <div class="fwin2"><div class="ftrack {{pr.fmove}}"><sc-for list="{{ pr.faces }}" as="f" hint-placeholder-count="8"><svg viewBox="0 0 48 48" class="tok" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="{{f.o.bg}}"></circle><path d="{{f.o.d}}" fill="{{f.o.fg}}" fill-rule="evenodd"></path></svg></sc-for></div></div>
       <sc-for list="{{ pr.join }}" as="j" hint-placeholder-count="1"><span class="fjn"><b>{{j.name}}</b> joined!</span></sc-for>
@@ -476,20 +524,24 @@ body{margin:0}
   </div>
   <sc-for list="{{ pr.snow }}" as="f" hint-placeholder-count="0"><i class="flake" style="left: {{f.x}}%; width: {{f.s}}px; height: {{f.s}}px; animation-duration: {{f.v}}s; animation-delay: {{f.d}}s"></i></sc-for>
   <sc-if value="{{ revealOn }}" hint-placeholder-val="{{ false }}">
-  <div class="reveal">
-    <div>
-      <h2 class="serif">And the winners are…</h2>
-      <div class="pod">
-        <sc-for list="{{ pr.pod }}" as="p" hint-placeholder-count="3">
-          <div class="{{p.cls}}" style="animation-delay: {{p.d}}s">
-            <div class="rk" style="color: {{p.c}}">{{p.rk}}</div>
-            <svg viewBox="0 0 48 48" class="tok tk" style="box-shadow: 0 0 0 .4em {{p.c}}" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="{{p.o.bg}}"></circle><path d="{{p.o.d}}" fill="{{p.o.fg}}" fill-rule="evenodd"></path></svg>
-            <div class="n">{{p.name}}</div>
-            <div class="s">{{p.score}} points</div>
+  <div class="reveal rv rs{{rv.step}}" onClick="{{rv.next}}">
+    <sc-for list="{{ rv.confetti }}" as="c" hint-placeholder-count="0"><i class="cft" style="left: {{c.x}}%; background: {{c.c}}; animation-delay: {{c.d}}s; animation-duration: {{c.v}}s; width: {{c.w}}px; height: {{c.h}}px"></i></sc-for>
+    <div class="rvin">
+      <p class="rvk">{{rv.kicker}}</p>
+      <h2 class="serif rvh">{{rv.title}}</h2>
+      <div class="pod3">
+        <sc-for list="{{ rv.places }}" as="p" hint-placeholder-count="3">
+          <div class="pl3 r{{p.rk}} {{p.cls}}">
+            <div class="who">
+              <svg viewBox="0 0 48 48" class="tok" style="box-shadow: 0 0 0 .35em {{p.c}}" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="{{p.o.bg}}"></circle><path d="{{p.o.d}}" fill="{{p.o.fg}}" fill-rule="evenodd"></path></svg>
+              <div class="n">{{p.name}}</div>
+              <div class="s">{{p.score}} points</div>
+            </div>
+            <div class="step" style="background: {{p.c}}"><span>{{p.ord}}</span></div>
           </div>
         </sc-for>
       </div>
-      <div class="voucher">1st: AirTag or Samsung tag · 2nd: a year off dishwasher duty</div>
+      <p class="rvhint">{{rv.hint}}</p>
     </div>
   </div>
   </sc-if>
@@ -699,10 +751,127 @@ class Component extends DCLogic {
     }
     return {};
   }
+  // ---------- Feed-Man (surprise, just for fun): Pac-Man in a maze of feed UI components ----------
+  pmCfg() {
+    if (this._pmC) return this._pmC;
+    // walls in grid units [x, y, w, h, component]
+    const walls = [[1,1,3,2,"wcard","JAX 2027: early bird"],[5,1,1,2,"wbar","▲\n♡"],[7,1,3,2,"wcard","AI agents in Java"],[1,4,2,1,"wchip","AI"],[4,4,3,2,"wcard","Your daily dev digest"],[8,4,2,1,"wchip","Java"],[1,6,1,2,"wbar","▲\n♡"],[3,7,2,1,"wchip","DevOps"],[6,7,2,1,"wchip","Web"],[9,6,1,2,"wbar","▲\n♡"],[1,9,3,1,"wbtn","Follow"],[5,9,1,2,"wbar","▲\n♡"],[7,9,3,1,"wbtn","Read more"],[1,11,3,1,"wsearch","Search"],[7,11,3,1,"wsearch","Search"]];
+    const W = 11, H = 13, wall = new Array(W * H).fill(false);
+    walls.forEach(w => { for (let y = w[1]; y < w[1] + w[3]; y++) for (let x = w[0]; x < w[0] + w[2]; x++) wall[y * W + x] = true; });
+    return (this._pmC = { W, H, cell: 28, secs: 45, walls, wall, coms: ["JAX","BAS","AIN","PES","AWEB","FUT","NLJUG"], start: [5, 12], homes: [[4,3],[5,3],[6,3]], heartsAt: [[0,0],[10,0]], bonusAt: [5,8], prizesAt: [[0,6,"JAX"],[10,6,"AIN"],[0,12,"PES"],[10,12,"AWEB"],[2,8,"BAS"],[8,8,"FUT"]] });
+  }
+  pmOpen(x, y) { const C = this.pmCfg(); return x >= 0 && y >= 0 && x < C.W && y < C.H && !C.wall[y * C.W + x]; }
+  pmNew() {
+    const C = this.pmCfg(), pel = C.wall.map((w, i) => !w);
+    [C.start].concat(C.homes, C.heartsAt, C.prizesAt).forEach(p => { pel[p[1] * C.W + p[0]] = false; });
+    return { px: C.start[0], py: C.start[1], dir: [0,0], nd: [0,0], pel, prizes: C.prizesAt.map(z => z.slice()), hearts: C.heartsAt.map(h => h.slice()), bonus: null, bonusDone: false,
+      ghosts: C.homes.map(h => ({ x: h[0], y: h[1], d: [0,-1] })), power: 0, lives: 3, eaten: 0, left: C.secs, started: false, over: false };
+  }
+  pmDir(dx, dy) {
+    let S = this.st("pm", null) || this.pmNew();
+    if (S.over) return;
+    S = Object.assign({}, S, { nd: [dx, dy] });
+    if (!S.started) { S.started = true; S.t0 = Date.now(); this.setState({ pm: S }); this.pmStop(); this._pmTick = 0; this._pm = setInterval(() => this.pmStep(), 200); return; }
+    this.setState({ pm: S });
+  }
+  pmStop() { if (this._pm) { clearInterval(this._pm); this._pm = null; } }
+  pmStep() {
+    const C = this.pmCfg(); let S = this.st("pm", null);
+    if (!S || S.over || (this._cur || {}).screen !== "pacman") { this.pmStop(); return; }
+    S = Object.assign({}, S, { pel: S.pel.slice(), prizes: (S.prizes || []).slice(), hearts: S.hearts.slice(), ghosts: S.ghosts.map(g => Object.assign({}, g)) });
+    const now = Date.now(), t = (this._pmTick = (this._pmTick || 0) + 1);
+    // player
+    const opx = S.px, opy = S.py;
+    if (this.pmOpen(S.px + S.nd[0], S.py + S.nd[1])) S.dir = S.nd;
+    if (this.pmOpen(S.px + S.dir[0], S.py + S.dir[1])) { S.px += S.dir[0]; S.py += S.dir[1]; }
+    const k = S.py * C.W + S.px;
+    if (S.pel[k]) { S.pel[k] = false; S.eaten += 1; }
+    const zi = S.prizes.findIndex(z => z[0] === S.px && z[1] === S.py);
+    if (zi >= 0) { S.prizes.splice(zi, 1); S.eaten += 3; }
+    const hi = S.hearts.findIndex(h => h[0] === S.px && h[1] === S.py);
+    if (hi >= 0) { S.hearts.splice(hi, 1); S.power = now + 6000; S.eaten += 2; }
+    if (!S.bonus && !S.bonusDone && S.eaten >= 15) S.bonus = C.bonusAt.slice();
+    if (S.bonus && S.bonus[0] === S.px && S.bonus[1] === S.py) { S.bonus = null; S.bonusDone = true; S.eaten += 5; }
+    // bugs (slower; scared = even slower and random)
+    const scared = S.power > now;
+    const olds = S.ghosts.map(g => [g.x, g.y]);
+    S.ghosts.forEach((g, gi) => {
+      if (scared ? t % 3 : t % 2) return;
+      const opts = [[1,0],[-1,0],[0,1],[0,-1]].filter(d => this.pmOpen(g.x + d[0], g.y + d[1]) && !(d[0] === -g.d[0] && d[1] === -g.d[1]));
+      const all = opts.length ? opts : [[-g.d[0], -g.d[1]]];
+      let d = all[Math.floor(Math.random() * all.length)];
+      if (!scared && Math.random() < 0.35 + gi * 0.1) d = all.slice().sort((a, b) => (Math.abs(g.x + a[0] - S.px) + Math.abs(g.y + a[1] - S.py)) - (Math.abs(g.x + b[0] - S.px) + Math.abs(g.y + b[1] - S.py)))[0];
+      if (this.pmOpen(g.x + d[0], g.y + d[1])) { g.x += d[0]; g.y += d[1]; g.d = d; }
+    });
+    // collisions (same cell, or swapped cells)
+    S.ghosts.forEach((g, gi) => {
+      const hit = (g.x === S.px && g.y === S.py) || (g.x === opx && g.y === opy && olds[gi][0] === S.px && olds[gi][1] === S.py);
+      if (!hit) return;
+      if (scared) { const h = C.homes[gi]; g.x = h[0]; g.y = h[1]; S.eaten += 3; }
+      else if (!S.hurt || now - S.hurt > 800) { S.lives -= 1; S.hurt = now; S.px = C.start[0]; S.py = C.start[1]; S.dir = [0,0]; S.nd = [0,0]; S.ghosts.forEach((q, qi) => { q.x = C.homes[qi][0]; q.y = C.homes[qi][1]; }); }
+    });
+    S.left = Math.max(0, C.secs - Math.floor((now - S.t0) / 1000));
+    S.win = !S.pel.some(Boolean) && !S.prizes.length;
+    if (S.left <= 0 || S.lives <= 0 || S.win) { S.over = true; this.pmStop(); }
+    this.setState({ pm: S });
+  }
+  // ---------- Garland Snake (surprise, just for fun) ----------
+  snCfg() { return { W: 11, H: 12, cell: 28, secs: 30, coms: ["JAX","BAS","AIN","PES","AWEB","FUT","NLJUG"] }; }
+  snFood(body) { const C = this.snCfg(); let x, y, n = 0; do { x = Math.floor(Math.random() * C.W); y = Math.floor(Math.random() * C.H); n++; } while (n < 200 && body.some(b => b[0] === x && b[1] === y)); return [x, y, C.coms[Math.floor(Math.random() * C.coms.length)]]; }
+  snDemo() { return { body: [[5,6],[4,6],[3,6],[2,6]], tail: ["JAX", "AIN", "PES"], dir: [1,0], nd: [1,0], food: [8,3,"JAX"], eaten: 3, left: this.snCfg().secs, started: false, over: false }; }
+  snGuest(pool) {
+    if (pool && pool.length) { const p = pool[Math.floor(Math.random() * pool.length)]; return { s: p.av | 0, c: p.col | 0 }; }
+    return { s: Math.floor(Math.random() * 8), c: Math.floor(Math.random() * 8) };
+  }
+  snDir(dx, dy, pool) {
+    let S = this.st("sn", null);
+    if (!S || S.over) { if (S && S.over) return; const C = this.snCfg(); S = { body: [[5,6],[4,6],[3,6]], tail: ["BAS", "AWEB"], dir: [1,0], nd: [1,0], food: this.snFood([[5,6],[4,6],[3,6]]), eaten: 0, left: C.secs, started: false, over: false }; }
+    if (S.dir[0] === -dx && S.dir[1] === -dy && (dx || dy)) return;
+    S = Object.assign({}, S, { nd: [dx, dy] });
+    if (!S.started) { S.started = true; S.t0 = Date.now(); this._snPool = pool; this.setState({ sn: S }); this.snStop(); this._sn = setInterval(() => this.snStep(), 190); return; }
+    this.setState({ sn: S });
+  }
+  snStop() { if (this._sn) { clearInterval(this._sn); this._sn = null; } }
+  snStep() {
+    const C = this.snCfg(); let S = this.st("sn", null);
+    if (!S || S.over || (this._cur || {}).screen !== "snake") { this.snStop(); return; }
+    const dir = S.nd || S.dir, h = S.body[0];
+    const nh = [(h[0] + dir[0] + C.W) % C.W, (h[1] + dir[1] + C.H) % C.H];
+    const eat = nh[0] === S.food[0] && nh[1] === S.food[1];
+    const rest = eat ? S.body : S.body.slice(0, -1);
+    const left = Math.max(0, C.secs - Math.floor((Date.now() - S.t0) / 1000));
+    if (rest.some(b => b[0] === nh[0] && b[1] === nh[1])) { this.snStop(); this.setState({ sn: Object.assign({}, S, { over: true, crashed: true, left }) }); return; }
+    const body = [nh].concat(rest);
+    const tail = eat ? S.tail.concat([S.food[2]]) : S.tail;
+    const over = left <= 0;
+    if (over) this.snStop();
+    this.setState({ sn: Object.assign({}, S, { body, tail, dir, eaten: S.eaten + (eat ? 1 : 0), food: eat ? this.snFood(body) : S.food, left, over }) });
+  }
+  seqRl(seq) {
+    const D = this.D(), pk = this.picks(), out = [];
+    seq.forEach(([g, i]) => {
+      if (g === "sacks") { const v = pk.sacks, items = this.skItems(D.PLATS[this.st("rn", 0) % D.PLATS.length]); if (v) v.drops.forEach(d => out.push({ ok: d.ok, tag: D.GNAME.sacks, t: (items[d.i] || [""])[0] })); return; }
+      if (g === "snake") { const S = this.st("sn", null); if (S && S.started) out.push({ ok: S.eaten >= 5, tag: "Surprise", t: "Garland Snake: " + S.eaten + " eaten" }); return; }
+      if (g === "pacman") { const S = this.st("pm", null); if (S && S.started) out.push({ ok: S.eaten >= 20, tag: "Surprise", t: "Feed-Man: " + S.eaten + " points" }); return; }
+      const v = pk[g + "-" + i]; if (!v || !v.done) return;
+      if (g === "quiz") out.push({ ok: this.quizOk(i, v), tag: D.GNAME.quiz, t: this.QZ()[i].q });
+      if (g === "swipe") out.push({ ok: v.yes === this.SWs()[i].a, tag: D.GNAME.swipe, t: this.SWs()[i].s });
+      if (g === "claim") out.push({ ok: v.k === this.CLs()[i].k, tag: D.GNAME.claim, t: this.CLs()[i].s });
+    });
+    return out;
+  }
   st(k, dflt) { const s = this.state || {}; return s[k] !== undefined ? s[k] : dflt; }
   rng(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
   componentDidMount() {
     const lv = this.live();
+    this._rvKey = (e) => {
+      const c = this._cur || {}; if (c.view !== "projector" || !c.reveal) return;
+      if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+      const k = e.key, st = Number(this.st("rstep", 0));
+      if (k === "ArrowRight" || k === " " || k === "PageDown" || k === "Enter" || k === "n" || k === "N") { this.setState({ rstep: Math.min(3, st + 1) }); e.preventDefault(); }
+      if (k === "ArrowLeft" || k === "PageUp" || k === "b" || k === "B") { this.setState({ rstep: Math.max(0, st - 1) }); e.preventDefault(); }
+    };
+    if (typeof window !== "undefined") window.addEventListener("keydown", this._rvKey);
     if (lv) {
       this._off = lv.on(() => this.setState({ lv: Date.now() }));
       if (lv.me && this.st("screen", undefined) === undefined && (this.props.view ?? "phone") === "phone") this.setState({ screen: "intro", player: "returning", name: lv.me.name, own: "", shape: lv.me.av, col: lv.me.col });
@@ -723,7 +892,7 @@ class Component extends DCLogic {
       }
     }, 1000);
   }
-  componentWillUnmount() { if (this._off) this._off(); clearInterval(this._t); clearTimeout(this._ft); }
+  componentWillUnmount() { if (typeof window !== "undefined" && this._rvKey) window.removeEventListener("keydown", this._rvKey); if (this._off) this._off(); clearInterval(this._t); clearTimeout(this._ft); this.snStop(); this.pmStop(); }
 
   picks() { return this.st("picks", {}); }
   setPick(id, v) { const p = Object.assign({}, this.picks()); p[id] = v; this.setState({ picks: p }); }
@@ -843,7 +1012,7 @@ class Component extends DCLogic {
     const isQuiz = screen === "quiz";
     const idx = D.GAMES.indexOf(screen);
     const s = { onb1: screen === "onb1", onb2: screen === "onb2", onb3: screen === "onb3", setup: screen === "setup", ready: screen === "ready", intro: screen === "intro",
-      game: idx >= 0, quiz: isQuiz, swipe: screen === "swipe", sacks: screen === "sacks", claim: screen === "claim", end: screen === "end" };
+      game: idx >= 0 || screen === "snake" || screen === "pacman", snake: screen === "snake", pacman: screen === "pacman", quiz: isQuiz, swipe: screen === "swipe", sacks: screen === "sacks", claim: screen === "claim", end: screen === "end" };
 
     // ---- setup
     const no = this.st("no", 0);
@@ -949,25 +1118,103 @@ class Component extends DCLogic {
     };
 
     // progress dots + next
-    const prog = screen === "sacks" ? ks.k : ci;
-    const dots = [0,1,2,3,4].map(i => ({ cls: (i % 2 ? "sq " : "") + (i < prog ? "on" : "") }));
-    const lastCard = screen === "sacks" || ci >= 4;
-    const next = () => { if (lastCard) { if (lv) lv.round(this.roundRl(screen)); this.setState({ screen: "end", lastGame: screen }); } else this.setState({ ci: ci + 1, dx: 0, drag: false }); };
-    const nextLabel = lastCard ? "Finish round" : "Next card";
-    const pickGame = () => { const last = this.st("lastGame", screen); const pool = D.GAMES.filter(g => g !== last); return pool[Math.floor(Math.random() * pool.length)]; };
-    const startRandom = () => { const g = pickGame(); this.setState(Object.assign({ screen: g, ci: 0, picks: {}, rn: rn + 1, qzDeal: null, swDeal: null, clDeal: null, skDeal: null }, this.deal(g, rn + 1))); };
+    // a round = a MIX of games: quiz · 2 swipes · sacks · claim · quiz (pick-all), middle shuffled; sometimes a surprise snake
+    const seqA = this.st("seq", null), si = this.st("si", 0);
+    const seq = seqA && seqA[si] && seqA[si][0] === screen ? seqA : null;
+    const prog = seq ? si : screen === "sacks" ? ks.k : ci;
+    const dots = (seq ? seq : [0,1,2,3,4]).map((_, i) => ({ cls: (i % 2 ? "sq " : "") + (i < prog ? "on" : "") }));
+    const lastCard = seq ? si >= seq.length - 1 : (screen === "sacks" || screen === "snake" || screen === "pacman" || ci >= 4);
+    const next = () => {
+      this.snStop(); this.pmStop();
+      if (seq && !lastCard) { const n = seq[si + 1]; this.setState({ screen: n[0], ci: n[1], si: si + 1, dx: 0, drag: false }); return; }
+      if (seq) { if (lv) lv.round(this.seqRl(seq).map(x => x.ok)); this.setState({ screen: "end", lastGame: "mix" }); return; }
+      if (lastCard) { if (lv && screen !== "snake" && screen !== "pacman") lv.round(this.roundRl(screen)); this.setState({ screen: "end", lastGame: screen }); } else this.setState({ ci: ci + 1, dx: 0, drag: false });
+    };
+    const nextLabel = lastCard ? "Finish round" : "Next";
+    const exitRound = () => {
+      this.snStop(); this.pmStop();
+      if (seq) { const r = this.seqRl(seq).map(x => x.ok); if (lv && r.length) lv.round(r); this.setState({ screen: "end", lastGame: "mix" }); return; }
+      this.setState({ screen: "end", lastGame: screen });
+    };
+    const startRandom = () => {
+      const sh = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+      let mid = sh([[["swipe",0],["swipe",1]], [["sacks",0]], [["claim",0]]]);
+      if (Math.random() < 0.45) mid.splice(1 + Math.floor(Math.random() * mid.length), 0, [[Math.random() < 0.5 ? "snake" : "pacman", 0]]);
+      const sq = [["quiz",0]].concat(...mid, [["quiz",4]]);
+      this.snStop(); this.pmStop();
+      this.setState(Object.assign({ screen: sq[0][0], ci: sq[0][1], seq: sq, si: 0, picks: {}, sn: null, pm: null, rn: rn + 1, qzDeal: null, swDeal: null, clDeal: null, skDeal: null },
+        this.deal("quiz", rn + 1), this.deal("swipe", rn + 1), this.deal("claim", rn + 1), this.deal("sacks", rn + 1)));
+    };
 
     // ---- round done
     const pk = this.picks(), lg = this.st("lastGame", "quiz");
-    let rl = [];
-    if (lg === "sacks") { if (pk.sacks) rl = pk.sacks.drops.map(d => d.ok); }
-    else for (let i = 0; i < 5; i++) { const v = pk[lg + "-" + i]; if (v && v.done) rl.push(lg === "quiz" ? this.quizOk(i, v) : lg === "swipe" ? v.yes === this.SWs()[i].a : v.k === this.CLs()[i].k); }
+    const short = (s) => s.length > 46 ? s.slice(0, 44).replace(/\s+\S*$/, "") + "…" : s;
+    let rl = [], yfeed = [], endGame;
+    if (lg === "mix" && seqA) {
+      const rs = this.seqRl(seqA);
+      rl = rs.map(x => x.ok); yfeed = rs.map(x => ({ tag: x.tag, t: short(x.t || ""), cls: x.ok ? "ok" : "no" }));
+      endGame = "Mixed round";
+    } else {
+      if (lg === "sacks") { if (pk.sacks) rl = pk.sacks.drops.map(d => d.ok); }
+      else for (let i = 0; i < 5; i++) { const v = pk[lg + "-" + i]; if (v && v.done) rl.push(lg === "quiz" ? this.quizOk(i, v) : lg === "swipe" ? v.yes === this.SWs()[i].a : v.k === this.CLs()[i].k); }
+      endGame = lg === "mix" ? "Mixed round" : (D.GNAME[lg] || "Ho-ho-Quiz");
+      const ysrc = lg === "swipe" ? this.SWs().map(x => x.s) : lg === "claim" ? this.CLs().map(x => x.s) : lg === "sacks" ? this.skItems(D.PLATS[rn % D.PLATS.length]).map(x => x[0]) : this.QZ().map(x => x.q);
+      if (!rl.length) rl = answer === "wrong" ? [false, true, false, false, true] : [true, true, false, true, true];
+      yfeed = rl.map((ok, i) => ({ tag: endGame, t: short(ysrc[i] || ""), cls: ok ? "ok" : "no" }));
+    }
     if (!rl.length) rl = answer === "wrong" ? [false, true, false, false, true] : [true, true, false, true, true];
     const endLights = rl.map((ok, i) => ({ cls: ok ? "" : "dim", d: (i * .08).toFixed(2) }));
-    const endGame = D.GNAME[lg] || "Ho-ho-Quiz";
-    const short = (s) => s.length > 46 ? s.slice(0, 44).replace(/\s+\S*$/, "") + "…" : s;
-    const ysrc = lg === "swipe" ? this.SWs().map(x => x.s) : lg === "claim" ? this.CLs().map(x => x.s) : lg === "sacks" ? this.skItems(D.PLATS[rn % D.PLATS.length]).map(x => x[0]) : this.QZ().map(x => x.q);
-    const yfeed = rl.map((ok, i) => ({ tag: endGame, t: short(ysrc[i] || ""), cls: ok ? "ok" : "no" }));
+
+    // ---- surprise: Garland Snake
+    const SN = this.snCfg(), snS = this.st("sn", null) || this.snDemo(), CELL = SN.cell;
+    const snPool = (lv && lv.players && lv.players.length) ? lv.players : null;
+    const sn = {
+      w: SN.W * CELL, h: SN.H * CELL, eaten: snS.eaten, left: snS.left, over: !!snS.over, playing: !snS.over,
+      hint: "Eat the communities to grow your feed (5 = a point). Just don't bite your own tail!",
+      title: snS.crashed ? "Oops, tail bite!" : "Time's up!", sub: snS.eaten >= 5 ? snS.eaten + " eaten: a bright light and 1 point on the garland!" : snS.eaten + " eaten. 5 would have earned a point, your light hangs dimmed.",
+      food: { x: snS.food[0] * CELL, y: snS.food[1] * CELL, img: this.cbImg(snS.food[2]) },
+      head: { x: snS.body[0][0] * CELL, y: snS.body[0][1] * CELL },
+      tail: snS.body.slice(1).map((b, i) => ({ x: b[0] * CELL, y: b[1] * CELL, img: this.cbImg(snS.tail[i] || "JAX") })),
+      l: () => this.snDir(-1, 0, snPool), r: () => this.snDir(1, 0, snPool), u: () => this.snDir(0, -1, snPool), d: () => this.snDir(0, 1, snPool),
+      down: (e) => { this._snP = [e.clientX, e.clientY]; },
+      up: (e) => { const p = this._snP; this._snP = null; if (!p) return; let dx = e.clientX - p[0], dy = e.clientY - p[1];
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) { const r = e.currentTarget.getBoundingClientRect(), sc = r.width / (SN.W * CELL), hb = (this.st("sn", null) || snS).body[0]; dx = e.clientX - (r.left + (hb[0] + .5) * CELL * sc); dy = e.clientY - (r.top + (hb[1] + .5) * CELL * sc); }
+        if (Math.abs(dx) > Math.abs(dy)) this.snDir(dx > 0 ? 1 : -1, 0, snPool); else this.snDir(0, dy > 0 ? 1 : -1, snPool); }
+    };
+
+    // ---- surprise: Feed-Man (maze of feed UI components)
+    const PMC = this.pmCfg(), pmS = this.st("pm", null) || this.pmNew(), PC = PMC.cell;
+    const pm = {
+      w: PMC.W * PC, h: PMC.H * PC, eaten: pmS.eaten, left: pmS.left, lives: "❤".repeat(Math.max(0, pmS.lives)), over: !!pmS.over, playing: !pmS.over,
+      hint: pmS.started ? "Score 20 for a point on the garland. Balls are prizes, hearts scare the bugs." : "Tap, swipe or use the arrows. Score 20 for a point on the garland!",
+      title: pmS.win ? "Feed cleared!" : pmS.lives <= 0 ? "Bugged out!" : "Time's up!", sub: pmS.eaten >= 20 ? pmS.eaten + " points: a bright light and 1 point on the garland!" : pmS.eaten + (pmS.eaten === 1 ? " point" : " points") + ". 20 would have earned a point, your light hangs dimmed.",
+      walls: PMC.walls.map(w => ({ x: w[0] * PC + 3, y: w[1] * PC + 3, w: w[2] * PC - 6, h: w[3] * PC - 6, cls: w[4], t: w[5] || "" })),
+      pels: pmS.pel.map((on, i) => on ? { x: (i % PMC.W) * PC + 12, y: Math.floor(i / PMC.W) * PC + 12 } : null).filter(Boolean),
+      prizes: pmS.prizes.map(z => ({ x: z[0] * PC + 2, y: z[1] * PC + 2, img: this.cbImg(z[2]) })),
+      hearts: pmS.hearts.map(h => ({ x: h[0] * PC + 3, y: h[1] * PC + 4 })),
+      bonus: pmS.bonus ? [{ x: pmS.bonus[0] * PC + 2, y: pmS.bonus[1] * PC + 2 }] : [],
+      ghosts: pmS.ghosts.map((g, i) => ({ x: g.x * PC + 2, y: g.y * PC + 2, cls: pmS.power > Date.now() ? "scared" : "", o: { bg: "#2E9E5B", fg: "#F3EDE2", d: D.SHAPES[0] } })),
+      me: { x: pmS.px * PC, y: pmS.py * PC },
+      l: () => this.pmDir(-1, 0), r: () => this.pmDir(1, 0), u: () => this.pmDir(0, -1), d: () => this.pmDir(0, 1),
+      down: (e) => { this._pmP = [e.clientX, e.clientY]; },
+      up: (e) => { const p = this._pmP; this._pmP = null; if (!p) return; let dx = e.clientX - p[0], dy = e.clientY - p[1];
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) { const r = e.currentTarget.getBoundingClientRect(), sc = r.width / (PMC.W * PC), S = this.st("pm", null) || pmS; dx = e.clientX - (r.left + (S.px + .5) * PC * sc); dy = e.clientY - (r.top + (S.py + .5) * PC * sc); }
+        if (Math.abs(dx) > Math.abs(dy)) this.pmDir(dx > 0 ? 1 : -1, 0); else this.pmDir(0, dy > 0 ? 1 : -1); }
+    };
+
+    // ---- winner reveal in 3 moments (3rd → 2nd → 1st), stepped by the host on the projector laptop
+    const rvStatic = !(this.props.controls ?? true) && !P.live;
+    const rstep = Math.max(0, Math.min(3, Number(this.st("rstep", rvStatic ? 3 : (P.rstep ?? 0)))));
+    const ORD = { 1: "1st", 2: "2nd", 3: "3rd" };
+    const shownAt = { 3: 1, 2: 2, 1: 3 };
+    const rvPlaces = (view === "projector" ? this.projector(lightsN).pod : []).map(p => ({ rk: p.rk, ord: ORD[p.rk], c: p.c, o: p.o, name: p.name, score: p.score,
+      cls: rstep < shownAt[p.rk] ? "hid" : (rstep === shownAt[p.rk] ? "spot" : "shown") }));
+    const RVT = [["The moment of truth", "And the winners are…"], ["In 3rd place", "Bronze goes to…"], ["In 2nd place", "Silver goes to…"], ["And the winner is…", "Merry Christmas!"]];
+    const cq = this.rng(91), confetti = [];
+    if (rstep >= 3) for (let i = 0; i < 70; i++) confetti.push({ x: (cq() * 100).toFixed(1), c: ["#E63027","#F2AF04","#3CCBAA","#F3EDE2","#0077C8","#C2307A"][i % 6], d: (-cq() * 6).toFixed(2), v: (4 + cq() * 4).toFixed(2), w: Math.round(6 + cq() * 8), h: Math.round(10 + cq() * 10) });
+    const rv = { step: rstep, kicker: RVT[rstep][0], title: RVT[rstep][1], places: rvPlaces, confetti,
+      hint: rstep < 3 ? "Press → or click for the next place" : "",
+      next: () => this.setState({ rstep: Math.min(3, rstep + 1) }) };
 
     // ---- festive layer (seeded, same on every board)
     const q = this.rng(17), pSnow = [];
@@ -990,26 +1237,26 @@ class Component extends DCLogic {
       return Object.assign({ tile: f.com ? (D.COM[f.com].t || "") : "", app: f.app || "", appc: f.appc || "", photo: f.photo || "", img: f.img || "", shape: f.shape || "land", ai: f.ai || "", text: f.text || "", join: !!f.join, name: jb, o: this.orn(i, (i * 3) % 8), tagCls: f.tagCls || "" }, { src: f.src, tag: f.tag, up: f.up, cta: f.cta, pos: d === 0 ? "cur" : d === 1 ? "next" : d === -1 ? "prev" : d > 0 ? "hide-b" : "hide-t" });
     });
     const fsec = 7 - (ft % 7), fbar = ((ft % 7) / 7 * 100).toFixed(0);
-    this._cur = { view, screen, sk: ks, fx };
+    this._cur = { view, screen, sk: ks, fx, reveal: revealOn };
 
     // ---- control rail
     const segs = (opts, cur, key, extra) => opts.map(o => ({ label: o[1], cls: String(o[0]) === String(cur) ? "on" : "", click: () => this.setState(Object.assign({ [key]: o[0] }, extra ? extra(o[0]) : {})) }));
     const NAV = [
       ["Onboarding", "1", "Welcome", "onb1"], [null, "2", "Four games", "onb2"], [null, "3", "The prize", "onb3"], [null, "4", "Name & ornament", "setup"], [null, "5", "Ornament ready", "ready"],
-      ["A round · one game, picked at random", "", "Ho-ho-Quiz round", "quiz"], [null, "", "Naughty or Nice round", "swipe"], [null, "", "Santa's Sacks round", "sacks"], [null, "", "Claim Match round", "claim"],
+      ["A round · mixed games (tap Play a round on Returning player)", "", "Ho-ho-Quiz card", "quiz"], [null, "", "Naughty or Nice cards", "swipe"], [null, "", "Santa's Sacks", "sacks"], [null, "", "Claim Match", "claim"], [null, "", "Surprise: Garland Snake", "snake"], [null, "", "Surprise: Feed-Man", "pacman"],
       ["After the round", "", "Round done", "end"], [null, "", "Returning player", "intro"]
     ];
     const rNav = NAV.map(n => ({ head: n[0], num: n[1], label: n[2], tag: "", dis: false, cls: n[3] === screen && view === "phone" ? "on" : "",
-      click: () => this.setState({ screen: n[3], view: "phone", ci: 0, picks: {}, lastGame: D.GAMES.indexOf(n[3]) >= 0 ? n[3] : this.st("lastGame", "quiz"), player: n[3] === "intro" ? "returning" : player }) }));
+      click: () => { this.snStop(); this.pmStop(); this.setState({ screen: n[3], view: "phone", ci: 0, picks: {}, sn: null, pm: null, seq: null, si: 0, lastGame: D.GAMES.indexOf(n[3]) >= 0 ? n[3] : this.st("lastGame", "quiz"), player: n[3] === "intro" ? "returning" : player }); } }));
 
     return {
       fx, nofx: !fx, feed, fsec, fbar, yfeed,
       rFeedx: segs([[false,"Off"],[true,"On"]], fx, "feedx"),
       wrapOn: !!(lv && lv.revealed && view === "phone"), cityName: lv ? lv.cityName : "", qrD: (lv && lv.qrPath) || this.QRD,
-      ctl, revealOn, s, me, name, own, chips, shapes, colours, nameWheel, shapeWheel, games, onbTok, dots, qz, sw, sk, cl, endLights,
-      next, nextLabel, endGame,
+      ctl, revealOn, rv, s, sn, pm, me, name, own, chips, shapes, colours, nameWheel, shapeWheel, games, onbTok, dots, qz, sw, sk, cl, endLights,
+      next, nextLabel, endGame, exitRound,
       rCard: segs([[0,"1"],[1,"2"],[2,"3"],[3,"4"],[4,"5"]], ci, "ci", () => ({ dx: 0, drag: false })),
-      endN: rl.length, endOk: rl.filter(Boolean).length, cardNum: prog + 1,
+      endN: rl.length, endOk: rl.filter(Boolean).length, cardNum: prog + 1, cardTot: seq ? seq.length : 5,
       pSnow, pSparks, prSparks,
       pr, fact, factOne, factDots,
       isPhone: view === "phone", isProj: view === "projector",
@@ -1027,7 +1274,8 @@ class Component extends DCLogic {
       rTimer: segs([["full","Full"],["low","Running out"]], timer, "timer", () => ({ picks: {} })),
       rPlayer: segs([["new","New"],["returning","Returning"]], player, "player", (v) => ({ screen: v === "returning" ? "intro" : "onb1", picks: {} })),
       rLights: segs([[0,"0"],[64,"64"],[128,"128"],[260,"260"]], lightsN, "lights"),
-      rReveal: segs([[false,"Off"],[true,"On"]], revealOn, "reveal"),
+      rReveal: segs([[false,"Off"],[true,"On"]], revealOn, "reveal", () => ({ rstep: 0 })),
+      rRstep: segs([[0,"Intro"],[1,"3rd"],[2,"2nd"],[3,"1st"]], rstep, "rstep"),
       goOnb2: go("onb2"), goOnb3: go("onb3"), goSetup: go("setup"), goReady: () => { if (lv) lv.join(name, shapeI, colI); this.setState({ screen: "ready" }); },
       startRound: startRandom,
       playAgain: startRandom,
